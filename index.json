@@ -722,20 +722,20 @@
       "name": "Timetable",
       "description": "Your school week: lesson times, subjects, rooms and teachers. Highlights the class you're in right now, counts down to the break and to when you're free, and keeps exams and homework on the right lesson.",
       "icon": "calendar",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/timetable",
       "files": [
         {
           "path": "index.html",
-          "size": 43243,
-          "sha256": "fde19f136f43e0c03bd11e971ab5b0b70bee4252005d97e29e63b9f73f61e37f"
+          "size": 43575,
+          "sha256": "e6a043cc12117ebe7779c7712509c86a2e663e3d2885ea2123e87ce46428b5f7"
         },
         {
           "path": "manifest.json",
           "size": 388,
-          "sha256": "be8a3441eef013d3d4941d2da5f569c66927ccc938516e4d5beebd2483b6e306"
+          "sha256": "ae9cfc87340495715388ec2550084daabc81d4add16eadff65e3dc7ca01216e0"
         },
         {
           "path": "i18n/en.json",

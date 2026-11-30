@@ -636,6 +636,13 @@ setInterval(() => {
   else if (tab === 'week') { const m = new Date().getMinutes(); if (m !== lastMin) { lastMin = m; if (!document.activeElement || !document.activeElement.closest('#cellEd')) renderWeek(); } }
 }, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) R[tab](); });
+// The app wrote to our storage (homework added from a lasso, etc.): reload and redraw.
+window.addEventListener('advnotesstorage', e => {
+  const k = e.detail && e.detail.key;
+  if (k === 'events') events = db.get('events', []);
+  if (k === 'tt') { tt = Object.assign(defaults(), db.get('tt', {})); refreshSubs(); }
+  R[tab]();
+});
 
 })();
 </script>
