@@ -108,6 +108,8 @@
   .chips button.on { background:var(--tonal); color:var(--on-tonal); border-color:transparent; font-weight:600; }
   .sugg button { border-left:4px solid var(--c); }
   .sugg:empty { display:none; }
+  .chips.sugg { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+  .chips.sugg button { flex:0 0 auto; white-space:nowrap; }
   details summary { cursor:pointer; color:var(--muted); font-size:14px; padding:6px 0; }
   .empty { text-align:center; color:var(--muted); padding:18px 8px; }
 </style>
@@ -599,8 +601,10 @@ $('wipe').onclick = () => { if (confirm(tr('Clear all lessons from the timetable
 // ---------- tabs & clock ----------
 // Your subjects as chips above the field (Android's own suggestion list ends up under the keyboard).
 function suggest(inputId, boxId) {
-  const q = $(inputId).value.trim().toLowerCase();
-  const list = subjects().filter(x => !q || (x.toLowerCase().includes(q) && x.toLowerCase() !== q)).slice(0, 16);
+  const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();   // "quimica" finds "Química"
+  const q = fold($(inputId).value.trim());
+  const list = subjects().filter(x => !q || (fold(x).includes(q) && fold(x) !== q))
+    .sort((a, b) => (q && !fold(a).startsWith(q)) - (q && !fold(b).startsWith(q)));
   $(boxId).innerHTML = list.map(x => `<button type="button" style="--c:${col(x)}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
 }
 for (const [i, b] of [['cSub', 'cSugg'], ['eSub', 'eSugg']]) {
