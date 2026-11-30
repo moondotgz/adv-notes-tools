@@ -718,6 +718,44 @@
       }
     },
     {
+      "id": "timetable",
+      "name": "Timetable",
+      "description": "Your school week: lesson times, subjects, rooms and teachers. Highlights the class you're in right now, counts down to the break and to when you're free, and keeps exams and homework on the right lesson.",
+      "icon": "calendar",
+      "version": "1.0.0",
+      "author": "Adv Notes",
+      "category": "Study",
+      "path": "tools/timetable",
+      "files": [
+        {
+          "path": "index.html",
+          "size": 41139,
+          "sha256": "e77ec605b2729d0e83b9b113e5ee14266aef8b151d53ffbe80c022e724499f79"
+        },
+        {
+          "path": "manifest.json",
+          "size": 388,
+          "sha256": "7053d76b4b2082ec863198cb12c766ef0abcb41bdc00300f42370e539d58cd10"
+        },
+        {
+          "path": "i18n/en.json",
+          "size": 3402,
+          "sha256": "fd66e7e1311a5b046ea11618440401c30f049d901dc2898b7530e1a571f4e09e"
+        },
+        {
+          "path": "i18n/pt-BR.json",
+          "size": 5669,
+          "sha256": "5ac471ebbc714e89efcf3e08ff749404a62e931308cbe0df103ad1681b0dd136"
+        }
+      ],
+      "i18n": {
+        "pt-BR": {
+          "name": "Horário",
+          "description": "Sua semana na escola: horários, matérias, salas e professores. Destaca a aula em que você está agora, faz a contagem até o intervalo e até você ficar livre, e mantém provas e lições de casa na aula certa."
+        }
+      }
+    },
+    {
       "id": "units",
       "name": "Unit converter",
       "description": "Converts length, mass, volume, pressure, energy, temperature, amount, concentration and more.",

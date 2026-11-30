@@ -1,0 +1,614 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timetable</title>
+<style>
+  /* Colours come from the app (Material You, set as --an-* by advnotes.js); the fallbacks are the app's own palette. */
+  :root {
+    --bg: var(--an-background, #F5F2FA); --fg: var(--an-onSurface, #1C1B1F); --muted: var(--an-onSurfaceVariant, #49454F);
+    --accent: var(--an-primary, #3557D6); --on-accent: var(--an-onPrimary, #FFFFFF);
+    --tonal: var(--an-secondaryContainer, #E0E0F9); --on-tonal: var(--an-onSecondaryContainer, #1D192B);
+    --field: var(--an-surfaceContainerHighest, #E3E1E9); --card: var(--an-surfaceContainerHigh, #E9E7EF);
+    --line: var(--an-outlineVariant, #CAC4D0); --outline: var(--an-outline, #79747E);
+    --good: var(--an-tertiary, #0F8B6F); --warn:#C98A00; --bad: var(--an-error, #B3261E);
+  }
+  [data-theme="dark"] {
+    --bg: var(--an-background, #1E1F25); --fg: var(--an-onSurface, #E6E1E5); --muted: var(--an-onSurfaceVariant, #CAC4D0);
+    --accent: var(--an-primary, #B8C4FF); --on-accent: var(--an-onPrimary, #1B2C70);
+    --tonal: var(--an-secondaryContainer, #444659); --on-tonal: var(--an-onSecondaryContainer, #E8DEF8);
+    --field: var(--an-surfaceContainerHighest, #34343A); --card: var(--an-surfaceContainerHigh, #292A2F);
+    --line: var(--an-outlineVariant, #49454F); --outline: var(--an-outline, #938F99);
+    --good: var(--an-tertiary, #7FD8BF); --warn:#F0C050; --bad: var(--an-error, #F2B8B5);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.4 Roboto, system-ui, sans-serif; max-width:560px; margin-inline:auto; accent-color:var(--accent); }
+  h2 { font-size:16px; font-weight:600; margin:0 0 10px; }
+  input, select, textarea, button { font:inherit; color:var(--fg); }
+  input, select, textarea { width:100%; padding:12px 14px; border-radius:12px; border:1px solid transparent; background:var(--field); outline:none; }
+  input:focus, select:focus, textarea:focus { border-color:var(--accent); }
+  input[type=checkbox], input[type=radio] { width:18px; height:18px; padding:0; }
+  input[type=range] { background:none; padding:0; border:0; }
+  ::placeholder { color:var(--muted); opacity:.8; }
+  textarea { resize:vertical; min-height:84px; }
+  button { min-height:40px; padding:8px 20px; border:0; border-radius:20px; background:var(--accent); color:var(--on-accent);
+           font-size:14px; font-weight:600; letter-spacing:.1px; cursor:pointer; transition:filter .15s, opacity .15s; }
+  button:active { filter:brightness(.92); }
+  button.ghost { background:var(--tonal); color:var(--on-tonal); }
+  button:disabled { opacity:.38; cursor:default; }
+  .row { display:flex; gap:8px; margin:8px 0; align-items:center; }
+  .row > * { flex:1; min-width:0; }
+  .row > .fit { flex:0 0 auto; }
+  .row button.fit { padding:6px 14px; min-height:32px; border-radius:8px; }
+  .tabs { display:flex; margin-bottom:14px; border:1px solid var(--outline); border-radius:20px; overflow:hidden; }
+  .tabs button { flex:1; border-radius:0; background:transparent; color:var(--fg); padding:8px 4px; min-height:40px; }
+  .tabs button + button { border-left:1px solid var(--outline); }
+  .tabs button.on { background:var(--tonal); color:var(--on-tonal); }
+  .card { background:var(--card); border-radius:18px; padding:16px; margin:10px 0; }
+  .card input, .card select, .card textarea { background:var(--bg); }
+  .muted { color:var(--muted); font-size:14px; }
+  .hide { display:none !important; }
+  .err { color:var(--bad); font-size:14px; }
+  .pre { white-space:pre-wrap; }
+  body { max-width:760px; }
+  .tabs button { padding:8px 2px; font-size:13px; }
+  .now { border-radius:20px; padding:18px; margin:4px 0 10px; background:var(--card); position:relative; overflow:hidden; }
+  .now .label { font-size:13px; color:var(--muted); font-weight:600; letter-spacing:.3px; }
+  .now .big { font-size:30px; font-weight:700; margin:2px 0; line-height:1.15; }
+  .now .sub { color:var(--muted); font-size:14px; }
+  .now .count { font-size:40px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:8px; }
+  .bar { height:8px; background:var(--field); border-radius:6px; overflow:hidden; margin-top:10px; }
+  .bar i { display:block; height:100%; background:var(--accent); width:0; transition:width .5s; }
+  .stats { display:flex; gap:8px; margin:8px 0; }
+  .stat { flex:1; background:var(--card); border-radius:16px; padding:12px; min-width:0; }
+  .stat b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+  .stat span { color:var(--muted); font-size:13px; }
+  .lesson { display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:14px; margin:6px 0; background:var(--card);
+            border-left:6px solid var(--c, var(--outline)); }
+  .lesson.past { opacity:.5; }
+  .lesson.cur { outline:2px solid var(--accent); background:var(--tonal); color:var(--on-tonal); }
+  .lesson .n { font-weight:700; width:26px; text-align:center; color:var(--muted); flex:0 0 auto; }
+  .lesson .t { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; flex:0 0 auto; text-align:right; }
+  .lesson .main { flex:1; min-width:0; }
+  .lesson .main b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lesson .main small { color:var(--muted); }
+  .lesson.gap { background:transparent; border-left-color:transparent; padding:2px 12px; font-size:13px; color:var(--muted); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:10px; background:var(--bad); color:var(--bg); margin:2px 4px 0 0; }
+  .badge.hw { background:var(--accent); color:var(--on-accent); }
+  .ev { display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:14px; margin:6px 0; background:var(--card); border-left:6px solid var(--c, var(--bad)); }
+  .ev .main { flex:1; min-width:0; }
+  .ev .main b { display:block; }
+  .ev .when { font-size:13px; font-weight:600; text-align:right; flex:0 0 auto; }
+  .ev .when.soon { color:var(--bad); }
+  .ev.done { opacity:.5; }
+  .ev.done b { text-decoration:line-through; }
+  .x { background:transparent; color:var(--muted); min-height:32px; padding:4px 8px; flex:0 0 auto; }
+  .gridwrap { overflow-x:auto; margin:0 -4px; padding:0 4px; }
+  table.grid { border-collapse:separate; border-spacing:4px; width:100%; table-layout:fixed; min-width:420px; }
+  .grid th { font-size:12px; font-weight:600; color:var(--muted); padding:4px 2px; }
+  .grid th.today { color:var(--accent); }
+  .grid th small { display:block; font-weight:400; }
+  .grid td.tm { font-size:11px; color:var(--muted); text-align:center; width:52px; font-variant-numeric:tabular-nums; line-height:1.2; }
+  .grid td.tm b { display:block; font-size:14px; color:var(--fg); }
+  .grid td.c { height:52px; border-radius:10px; background:var(--card); padding:4px 6px; font-size:12px; line-height:1.2; vertical-align:top;
+               cursor:pointer; border-left:4px solid var(--c, transparent); overflow:hidden; }
+  .grid td.c b { display:block; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .grid td.c small { color:var(--muted); display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .grid td.c.todaycol { background:var(--field); }
+  .grid td.c.cur { outline:2px solid var(--accent); }
+  .grid td.c.sel { outline:2px dashed var(--accent); }
+  .grid td.c .mk { float:right; font-size:13px; }
+  .bells .row > span { flex:0 0 auto; font-weight:600; white-space:nowrap; }
+  .days { display:flex; flex-wrap:wrap; gap:6px; }
+  .days label { display:flex; gap:6px; align-items:center; background:var(--field); border-radius:16px; padding:6px 12px; font-size:14px; }
+  label.muted input, label.muted select { margin-top:4px; }
+  details summary { cursor:pointer; color:var(--muted); font-size:14px; padding:6px 0; }
+  .empty { text-align:center; color:var(--muted); padding:18px 8px; }
+</style>
+</head>
+<body>
+
+<div class="tabs"><button data-t="now">Now</button><button data-t="week">Week</button><button data-t="events">Exams</button><button data-t="setup">Setup</button></div>
+
+<div id="now">
+  <div class="now" id="nowCard"></div>
+  <div class="stats" id="stats"></div>
+  <div id="soon"></div>
+  <h2 id="todayTitle" style="margin-top:14px"></h2>
+  <div id="todayList"></div>
+</div>
+
+<div id="week" class="hide">
+  <div class="row"><button class="ghost fit" id="prevW" aria-label="Previous week">‹</button><div id="weekTitle" style="text-align:center;font-weight:600"></div><button class="ghost fit" id="nextW" aria-label="Next week">›</button></div>
+  <div class="gridwrap"><table class="grid" id="grid"></table></div>
+  <div class="muted" id="gridHint" style="margin-top:6px">Tap a lesson to edit it.</div>
+  <div class="card hide" id="cellEd">
+    <h2 id="cellTitle"></h2>
+    <input id="cSub" list="subs" placeholder="Subject">
+    <div class="row"><input id="cRoom" placeholder="Room"><input id="cTeacher" placeholder="Teacher"></div>
+    <div class="row"><button id="cSave">Save</button><button class="ghost" id="cExam">Add exam here</button><button class="ghost" id="cClear">Clear</button></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="weekPage">Put the timetable on the page</button></div>
+</div>
+
+<div id="events" class="hide">
+  <div class="card">
+    <h2 id="evTitle">Add an exam or homework</h2>
+    <div class="row"><select id="eType"></select><input id="eDate" type="date"></div>
+    <div class="row"><input id="eSub" list="subs" placeholder="Subject"><select id="eLesson"></select></div>
+    <input id="eTitle" placeholder="Topic (e.g. Chapter 4: quadratic equations)">
+    <textarea id="eNotes" placeholder="Notes (optional)" style="min-height:60px;margin-top:8px"></textarea>
+    <div class="row"><button id="eSave">Add</button><button class="ghost hide" id="eCancel">Cancel</button></div>
+    <div class="err" id="eErr"></div>
+  </div>
+  <div id="evList"></div>
+  <details id="pastBox"><summary id="pastSum"></summary><div id="pastList"></div></details>
+  <div class="row"><button class="ghost" id="evPage">Write upcoming exams on the page</button></div>
+</div>
+
+<div id="setup" class="hide">
+  <div class="card">
+    <h2>School days</h2>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="card bells">
+    <h2>Lesson times</h2>
+    <div id="bells"></div>
+    <div class="row"><button class="ghost" id="addBell">Add lesson</button></div>
+    <label class="muted">Number of the first lesson<select id="first"><option value="0">0</option><option value="1">1</option></select></label>
+  </div>
+  <details class="card">
+    <summary>Fill in the times automatically</summary>
+    <div class="row"><label class="muted">First lesson starts<input id="gStart" type="time" value="08:00"></label><label class="muted">Lessons<input id="gCount" type="number" min="1" max="16" value="8"></label></div>
+    <div class="row"><label class="muted">Lesson length (min)<input id="gLen" type="number" min="5" max="180" value="45"></label><label class="muted">Break (min)<input id="gBrk" type="number" min="0" max="120" value="10"></label></div>
+    <div class="row"><label class="muted">Long break after lesson<input id="gLongAfter" type="number" min="0" max="16" value="3"></label><label class="muted">Long break (min)<input id="gLong" type="number" min="0" max="120" value="20"></label></div>
+    <div class="row"><button id="gen">Set these times</button></div>
+  </details>
+  <div class="card" data-ai>
+    <h2>Read a timetable with AI</h2>
+    <div class="muted">Lasso a photo or a handwritten timetable on the page (or leave nothing selected to use the visible page), then:</div>
+    <div class="row"><button id="aiRead">Read timetable</button></div>
+    <div class="muted" id="aiState"></div>
+  </div>
+  <details class="card">
+    <summary>Backup</summary>
+    <textarea id="backup" placeholder="Paste a backup here to restore it"></textarea>
+    <div class="row"><button class="ghost" id="exp">Show backup</button><button class="ghost" id="imp">Restore</button></div>
+  </details>
+  <div class="row"><button class="ghost" id="wipe">Clear the timetable</button></div>
+</div>
+
+<datalist id="subs"></datalist>
+
+<script src="../lib/advnotes.js"></script>
+<script>
+(() => {
+
+const $ = id => document.getElementById(id);
+const tr = (s, ...a) => (window.AdvNotes && window.AdvNotes.t) ? window.AdvNotes.t(s, ...a) : a.reduce((x, v, i) => x.split('{' + i + '}').join(String(v)), s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const A = window.AdvNotes;
+const LANG = (A && A.lang) || undefined;
+const db = {
+  get(k, d) { try { if (A && A.storage && A.storage.getJSON) return A.storage.getJSON(k, d); const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { if (A && A.storage && A.storage.setJSON) return A.storage.setJSON(k, v); localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+function toast(m) { try { A && A.toast ? A.toast(m) : null; } catch {} }
+
+// ---------- data ----------
+// tt.bells: [{s:'08:00', e:'08:45'}]   tt.days: ISO weekdays (1 = Monday)   tt.grid: {dow: [ {sub, room, teacher} | null ]}
+// events: [{id, type, sub, date:'YYYY-MM-DD', p: lesson index | null, title, notes, done}]
+function defaults() {
+  const bells = []; let t = 8 * 60;
+  for (let i = 0; i < 8; i++) { bells.push({ s: hhmm(t), e: hhmm(t + 45) }); t += 45 + (i === 2 ? 20 : 10); }
+  return { bells, days: [1, 2, 3, 4, 5], grid: {}, first: 1 };
+}
+let tt = Object.assign(defaults(), db.get('tt', {}));
+let events = db.get('events', []);
+const saveTT = () => db.set('tt', tt);
+const saveEv = () => db.set('events', events);
+
+const TYPES = /* i18n: cols 1 */ [['exam', 'Exam', '📝'], ['test', 'Test', '✏️'], ['quiz', 'Quiz', '❓'], ['homework', 'Homework', '📚'], ['project', 'Project', '🧩'], ['presentation', 'Presentation', '🎤'], ['other', 'Other', '📌']];
+const typeOf = k => TYPES.find(x => x[0] === k) || TYPES[TYPES.length - 1];
+const isHw = k => k === 'homework' || k === 'project';
+
+// ---------- time helpers ----------
+function toMin(s) { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : NaN; }
+function hhmm(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+const isoDow = d => (d.getDay() + 6) % 7 + 1;
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dayName = (dow, style = 'long') => new Date(2024, 0, dow).toLocaleDateString(LANG, { weekday: style });   // 1 Jan 2024 was a Monday
+const dateLabel = d => d.toLocaleDateString(LANG, { weekday: 'short', day: 'numeric', month: 'short' });
+const lessonNo = i => i + (+tt.first || 0);
+// "room 12", but "Lab 2" and "Gym" as they are.
+const roomTxt = r => /^\d/.test(String(r).trim()) ? tr('room {0}', String(r).trim()) : String(r).trim();
+function dur(ms, secs) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  if (secs && h === 0) return m + ':' + String(ss).padStart(2, '0');
+  if (h > 0) return m ? tr('{0} h {1} min', h, m) : tr('{0} h', h);
+  return tr('{0} min', Math.max(m, s > 0 ? 1 : 0));
+}
+
+const lessonAt = (dow, i) => { const l = (tt.grid[dow] || [])[i]; return l && l.sub ? l : null; };
+// Index → slot info for a day; only lessons that have a subject.
+function lessonsOn(dow) {
+  if (!tt.days.includes(dow)) return [];
+  return tt.bells.map((b, i) => ({ i, s: toMin(b.s), e: toMin(b.e), l: lessonAt(dow, i) })).filter(x => x.l && !isNaN(x.s) && !isNaN(x.e));
+}
+
+// ---------- subject colours ----------
+const subjects = () => { const set = new Map(); for (const d in tt.grid) for (const l of tt.grid[d] || []) if (l && l.sub) set.set(l.sub.trim().toLowerCase(), l.sub.trim()); return [...set.values()].sort((a, b) => a.localeCompare(b)); };
+function hue(sub) { let h = 0; for (const c of (sub || '').trim().toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h * 137.5) % 360; }
+const col = sub => sub ? `hsl(${hue(sub)} 65% ${document.documentElement.dataset.theme === 'dark' ? 65 : 45}%)` : 'var(--outline)';
+const same = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+
+// ---------- events ----------
+/** The lesson an event falls on: its own lesson, or the first lesson of its subject that day. */
+function eventLesson(ev) {
+  const dow = isoDow(parseYmd(ev.date));
+  if (ev.p != null && ev.p !== '' && tt.bells[ev.p]) return +ev.p;
+  if (ev.sub) { const x = lessonsOn(dow).find(x => same(x.l.sub, ev.sub)); if (x) return x.i; }
+  return null;
+}
+const eventsOn = (date, i, sub) => events.filter(ev => ev.date === date && !ev.done && (eventLesson(ev) === i || (ev.p == null && same(ev.sub, sub) && eventLesson(ev) == null)));
+function whenLabel(ev, now) {
+  const days = Math.round((parseYmd(ev.date) - parseYmd(ymd(now))) / 864e5);
+  if (days === 0) return tr('today');
+  if (days === 1) return tr('tomorrow');
+  if (days === -1) return tr('yesterday');
+  if (days < 0) return tr('{0} days ago', -days);
+  if (days < 14) return tr('in {0} days', days);
+  return tr('in {0} weeks', Math.round(days / 7));
+}
+function eventRow(ev, now, actions) {
+  const [, name, icon] = typeOf(ev.type);
+  const i = eventLesson(ev);
+  const days = Math.round((parseYmd(ev.date) - parseYmd(ymd(now))) / 864e5);
+  const lessonTxt = i != null ? ' · ' + tr('lesson {0}', lessonNo(i)) + ' (' + tt.bells[i].s + ')' : '';
+  return `<div class="ev${ev.done ? ' done' : ''}" style="--c:${col(ev.sub)}">
+    ${isHw(ev.type) && actions ? `<input type="checkbox" data-done="${ev.id}" ${ev.done ? 'checked' : ''} aria-label="${esc(tr('Done'))}">` : `<span style="font-size:22px">${icon}</span>`}
+    <div class="main"><b>${esc(tr(name))}${ev.sub ? ' · ' + esc(ev.sub) : ''}</b>
+      <small class="muted">${esc(ev.title || '')}${ev.title ? ' · ' : ''}${esc(dateLabel(parseYmd(ev.date)))}${lessonTxt}</small>
+      ${ev.notes ? `<div class="muted pre" style="font-size:13px">${esc(ev.notes)}</div>` : ''}</div>
+    <div class="when${days >= 0 && days <= 2 && !ev.done ? ' soon' : ''}">${esc(whenLabel(ev, now))}</div>
+    ${actions ? `<button class="x" data-edit="${ev.id}" aria-label="${esc(tr('Edit'))}">✎</button><button class="x" data-del="${ev.id}" aria-label="${esc(tr('Delete'))}">✕</button>` : ''}
+  </div>`;
+}
+
+// ---------- Now ----------
+function nextSchoolDay(now) {
+  for (let k = 1; k <= 14; k++) { const d = addDays(now, k); const ls = lessonsOn(isoDow(d)); if (ls.length) return { d, k, first: ls[0] }; }
+  return null;
+}
+function renderNow() {
+  const now = new Date(), dow = isoDow(now), date = ymd(now);
+  const t = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  const ls = lessonsOn(dow);
+  const card = $('nowCard'), stats = [];
+  const lessonLine = x => `${esc(tr('Lesson {0}', lessonNo(x.i)))} · ${tt.bells[x.i].s}–${tt.bells[x.i].e}${x.l.room ? ' · ' + esc(tr('room {0}', x.l.room)) : ''}${x.l.teacher ? ' · ' + esc(x.l.teacher) : ''}`;
+  const badges = x => eventsOn(date, x.i, x.l.sub).map(ev => `<span class="badge${isHw(ev.type) ? ' hw' : ''}">${typeOf(ev.type)[2]} ${esc(tr(typeOf(ev.type)[1]))}${ev.title ? ': ' + esc(ev.title) : ''}</span>`).join('');
+  const ms = m => (m - t) * 60000;
+  card.style.borderLeft = '';
+
+  if (!tt.bells.length || !Object.values(tt.grid).some(a => (a || []).some(l => l && l.sub))) {
+    card.innerHTML = `<div class="big">${esc(tr('Set up your timetable'))}</div><div class="sub">${esc(tr('Add your lesson times in Setup, then fill in the week.'))}</div>`;
+  } else if (!ls.length || t >= ls[ls.length - 1].e) {
+    const nx = nextSchoolDay(now);
+    const head = ls.length ? tr('Done for today 🎉') : tr('No classes today 🎉');
+    let sub = '';
+    if (nx) {
+      const day = nx.k === 1 ? tr('Tomorrow') : dayName(isoDow(nx.d));
+      sub = tr('{0}: {1} at {2}', day, nx.first.l.sub, tt.bells[nx.first.i].s) + (nx.first.l.room ? ' · ' + roomTxt(nx.first.l.room) : '');
+      const startAt = new Date(nx.d); startAt.setHours(0, nx.first.s, 0, 0);
+      stats.push([dur(startAt - now), tr('until the next class')]);
+    }
+    card.innerHTML = `<div class="label">${esc(tr('FREE'))}</div><div class="big">${esc(head)}</div><div class="sub">${esc(sub)}</div>`;
+  } else {
+    const end = ls[ls.length - 1].e;
+    const cur = ls.find(x => t >= x.s && t < x.e);
+    const next = ls.find(x => x.s > t);
+    if (cur) {
+      card.style.borderLeft = '8px solid ' + col(cur.l.sub);
+      card.innerHTML = `<div class="label">${esc(tr('NOW'))}</div><div class="big">${esc(cur.l.sub)}</div>
+        <div class="sub">${lessonLine(cur)}</div><div>${badges(cur)}</div>
+        <div class="count">${dur(ms(cur.e), true)}</div><div class="sub">${esc(tr('until the bell'))}${next ? ' · ' + esc(tr('next: {0}', next.l.sub)) + (next.l.room ? ' (' + esc(next.l.room) + ')' : '') : ''}</div>
+        <div class="bar"><i style="width:${Math.min(100, (t - cur.s) / (cur.e - cur.s) * 100)}%"></i></div>`;
+    } else if (next) {
+      const before = t < ls[0].s;
+      const prevEnd = Math.max(...ls.filter(x => x.e <= t).map(x => x.e), before ? t : -1);
+      card.style.borderLeft = '8px solid ' + col(next.l.sub);
+      card.innerHTML = `<div class="label">${esc(before ? tr('BEFORE SCHOOL') : (next.s - prevEnd > 30 ? tr('FREE PERIOD') : tr('BREAK')))}</div>
+        <div class="big">${esc(tr('Next: {0}', next.l.sub))}</div><div class="sub">${lessonLine(next)}</div><div>${badges(next)}</div>
+        <div class="count">${dur(ms(next.s), true)}</div><div class="sub">${esc(before ? tr('until classes start') : tr('until the lesson starts'))}</div>
+        ${before ? '' : `<div class="bar"><i style="width:${Math.min(100, (t - prevEnd) / Math.max(1, next.s - prevEnd) * 100)}%"></i></div>`}`;
+    }
+    stats.push([dur(ms(end)), tr('until you are free ({0})', hhmm(end))]);
+    stats.push([String(ls.filter(x => x.e > t).length), tr('lessons left today')]);
+  }
+  const upcoming = events.filter(ev => !ev.done && ev.date >= date).sort((a, b) => a.date.localeCompare(b.date));
+  const exams = upcoming.filter(ev => !isHw(ev.type));
+  if (exams.length) stats.push([whenLabel(exams[0], now), tr('next exam: {0}', exams[0].sub || tr(typeOf(exams[0].type)[1]))]);
+  $('stats').innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  const soon = upcoming.filter(ev => (parseYmd(ev.date) - parseYmd(date)) / 864e5 <= 7);
+  $('soon').innerHTML = soon.length ? `<h2 style="margin-top:14px">${esc(tr('This week'))}</h2>` + soon.map(ev => eventRow(ev, now, false)).join('') : '';
+
+  $('todayTitle').textContent = ls.length ? tr('Today · {0}', dateLabel(now)) : '';
+  let html = '', prev = null;
+  for (const x of ls) {
+    if (prev && x.s - prev.e > 30) html += `<div class="lesson gap">${esc(tr('Free period · {0}', dur((x.s - prev.e) * 60000)))}</div>`;
+    const st = t >= x.e ? ' past' : (t >= x.s ? ' cur' : '');
+    html += `<div class="lesson${st}" style="--c:${col(x.l.sub)}"><div class="n">${lessonNo(x.i)}</div>
+      <div class="main"><b>${esc(x.l.sub)}</b><small>${[x.l.room && roomTxt(x.l.room), x.l.teacher].filter(Boolean).map(esc).join(' · ')}</small><div>${badges(x)}</div></div>
+      <div class="t">${tt.bells[x.i].s}<br>${tt.bells[x.i].e}</div></div>`;
+    prev = x;
+  }
+  $('todayList').innerHTML = html;
+}
+
+// ---------- Week ----------
+let weekOff = 0, sel = null;   // sel: {dow, i}
+function renderWeek() {
+  const now = new Date(), t = now.getHours() * 60 + now.getMinutes();
+  const monday = addDays(now, 1 - isoDow(now) + weekOff * 7);
+  const days = [...tt.days].sort((a, b) => a - b);
+  $('weekTitle').textContent = weekOff === 0 ? tr('This week') : weekOff === 1 ? tr('Next week') : weekOff === -1 ? tr('Last week')
+    : monday.toLocaleDateString(LANG, { day: 'numeric', month: 'short' }) + ' – ' + addDays(monday, 6).toLocaleDateString(LANG, { day: 'numeric', month: 'short' });
+  let h = '<tr><th style="width:52px"></th>' + days.map(d => {
+    const date = addDays(monday, d - 1), today = ymd(date) === ymd(now);
+    return `<th class="${today ? 'today' : ''}">${esc(dayName(d, 'short'))}<small>${date.getDate()}.${date.getMonth() + 1}</small></th>`;
+  }).join('') + '</tr>';
+  tt.bells.forEach((b, i) => {
+    h += `<tr><td class="tm"><b>${lessonNo(i)}</b>${esc(b.s)}<br>${esc(b.e)}</td>`;
+    for (const d of days) {
+      const date = addDays(monday, d - 1), ds = ymd(date), today = ds === ymd(now);
+      const l = lessonAt(d, i);
+      const cur = today && l && t >= toMin(b.s) && t < toMin(b.e);
+      const mk = l ? eventsOn(ds, i, l.sub).map(ev => typeOf(ev.type)[2]).join('') : events.filter(ev => ev.date === ds && !ev.done && ev.p == i).map(ev => typeOf(ev.type)[2]).join('');
+      const isSel = sel && sel.dow === d && sel.i === i;
+      h += `<td class="c${today ? ' todaycol' : ''}${cur ? ' cur' : ''}${isSel ? ' sel' : ''}" data-d="${d}" data-i="${i}" style="--c:${l ? col(l.sub) : 'transparent'}">`
+        + (mk ? `<span class="mk">${mk}</span>` : '') + (l ? `<b>${esc(l.sub)}</b><small>${esc(l.room || '')}</small><small>${esc(l.teacher || '')}</small>` : '') + '</td>';
+    }
+    h += '</tr>';
+  });
+  $('grid').innerHTML = h;
+  $('grid').querySelectorAll('td.c').forEach(td => td.onclick = () => openCell(+td.dataset.d, +td.dataset.i));
+}
+function openCell(dow, i) {
+  sel = { dow, i };
+  const l = (tt.grid[dow] || [])[i] || {};
+  $('cellTitle').textContent = tr('{0}, lesson {1} ({2}–{3})', dayName(dow), lessonNo(i), tt.bells[i].s, tt.bells[i].e);
+  $('cSub').value = l.sub || ''; $('cRoom').value = l.room || ''; $('cTeacher').value = l.teacher || '';
+  $('cellEd').classList.remove('hide');
+  renderWeek();
+  $('cellEd').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+// Typing a subject you already have fills in its usual room and teacher.
+$('cSub').addEventListener('change', () => {
+  if ($('cRoom').value || $('cTeacher').value) return;
+  for (const d in tt.grid) for (const l of tt.grid[d] || []) if (l && same(l.sub, $('cSub').value)) { $('cRoom').value = l.room || ''; $('cTeacher').value = l.teacher || ''; return; }
+});
+function setCell(v) {
+  const a = tt.grid[sel.dow] = tt.grid[sel.dow] || [];
+  while (a.length < tt.bells.length) a.push(null);
+  a[sel.i] = v; saveTT(); refreshSubs();
+}
+$('cSave').onclick = () => {
+  const sub = $('cSub').value.trim();
+  setCell(sub ? { sub, room: $('cRoom').value.trim(), teacher: $('cTeacher').value.trim() } : null);
+  // Move on to the next lesson that day, which is usually what you fill in next.
+  if (sel.i + 1 < tt.bells.length) openCell(sel.dow, sel.i + 1); else { $('cellEd').classList.add('hide'); sel = null; renderWeek(); }
+};
+$('cClear').onclick = () => { setCell(null); $('cellEd').classList.add('hide'); sel = null; renderWeek(); };
+$('cExam').onclick = () => {
+  const now = new Date(), monday = addDays(now, 1 - isoDow(now) + weekOff * 7);
+  let date = addDays(monday, sel.dow - 1);
+  if (ymd(date) < ymd(now)) date = addDays(date, 7);
+  editEvent(null, { type: 'exam', date: ymd(date), sub: $('cSub').value.trim(), p: sel.i });
+  showTab('events');
+};
+$('prevW').onclick = () => { weekOff--; renderWeek(); };
+$('nextW').onclick = () => { weekOff++; renderWeek(); };
+
+// The timetable as a picture on the page (light colours: pages are paper).
+$('weekPage').onclick = () => {
+  const days = [...tt.days].sort((a, b) => a - b);
+  const tw = 90, cw = 170, rh = 64, hh = 44, pad = 6;
+  const W = tw + days.length * cw, H = hh + tt.bells.length * rh;
+  const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
+  const g = c.getContext('2d'); g.scale(2, 2);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  g.textBaseline = 'top'; g.font = '600 16px Roboto, sans-serif'; g.fillStyle = '#333';
+  days.forEach((d, k) => { g.textAlign = 'center'; g.fillText(dayName(d), tw + k * cw + cw / 2, 14); });
+  const clip = (s, w) => { s = String(s || ''); while (s && g.measureText(s).width > w) s = s.slice(0, -2) + '…'; return s; };
+  tt.bells.forEach((b, i) => {
+    const y = hh + i * rh;
+    g.textAlign = 'center'; g.fillStyle = '#222'; g.font = '700 18px Roboto, sans-serif'; g.fillText(String(lessonNo(i)), tw / 2, y + 8);
+    g.font = '12px Roboto, sans-serif'; g.fillStyle = '#666'; g.fillText(b.s + '–' + b.e, tw / 2, y + 34);
+    days.forEach((d, k) => {
+      const l = lessonAt(d, i), x = tw + k * cw;
+      g.fillStyle = l ? `hsl(${hue(l.sub)} 70% 92%)` : '#f4f4f4';
+      g.beginPath(); g.roundRect ? g.roundRect(x + pad / 2, y + pad / 2, cw - pad, rh - pad, 8) : g.rect(x + pad / 2, y + pad / 2, cw - pad, rh - pad); g.fill();
+      if (!l) return;
+      g.fillStyle = `hsl(${hue(l.sub)} 65% 42%)`; g.fillRect(x + pad / 2, y + pad / 2, 5, rh - pad);
+      g.textAlign = 'left'; g.fillStyle = '#111'; g.font = '600 15px Roboto, sans-serif'; g.fillText(clip(l.sub, cw - 24), x + 14, y + 10);
+      g.fillStyle = '#555'; g.font = '12px Roboto, sans-serif'; g.fillText(clip([l.room, l.teacher].filter(Boolean).join(' · '), cw - 24), x + 14, y + 34);
+    });
+  });
+  if (A && A.insertImage) { A.insertImage(c.toDataURL('image/png')); toast(tr('Timetable added to the page')); }
+  else if (A && A.insertText) A.insertText(textTimetable());
+};
+function textTimetable() {
+  return [...tt.days].sort((a, b) => a - b).map(d => dayName(d) + '\n' + lessonsOn(d).map(x => `  ${lessonNo(x.i)}. ${tt.bells[x.i].s}–${tt.bells[x.i].e} ${x.l.sub}${x.l.room ? ' (' + x.l.room + ')' : ''}`).join('\n')).join('\n\n');
+}
+
+// ---------- Exams & homework ----------
+let editing = null;
+$('eType').innerHTML = TYPES.map(([k, n, i]) => `<option value="${k}">${i} ${esc(tr(n))}</option>`).join('');
+function lessonOptions(selected) {
+  $('eLesson').innerHTML = `<option value="">${esc(tr('Lesson: automatic'))}</option>` + tt.bells.map((b, i) => `<option value="${i}">${esc(tr('Lesson {0}', lessonNo(i)))} · ${b.s}</option>`).join('');
+  $('eLesson').value = selected == null ? '' : String(selected);
+}
+function editEvent(ev, preset) {
+  editing = ev ? ev.id : null;
+  const v = ev || Object.assign({ type: 'exam', date: ymd(addDays(new Date(), 1)), sub: '', p: null, title: '', notes: '' }, preset || {});
+  $('eType').value = v.type; $('eDate').value = v.date; $('eSub').value = v.sub || ''; lessonOptions(v.p);
+  $('eTitle').value = v.title || ''; $('eNotes').value = v.notes || '';
+  $('eSave').textContent = ev ? tr('Save') : tr('Add');
+  $('evTitle').textContent = ev ? tr('Edit') : tr('Add an exam or homework');
+  $('eCancel').classList.toggle('hide', !ev); $('eErr').textContent = '';
+}
+$('eSave').onclick = () => {
+  if (!$('eDate').value) { $('eErr').textContent = tr('Pick a date.'); return; }
+  if (!$('eSub').value.trim() && !$('eTitle').value.trim()) { $('eErr').textContent = tr('Add a subject or a topic.'); return; }
+  const v = { id: editing || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: $('eType').value, date: $('eDate').value,
+    sub: $('eSub').value.trim(), p: $('eLesson').value === '' ? null : +$('eLesson').value, title: $('eTitle').value.trim(), notes: $('eNotes').value.trim(),
+    done: editing ? !!(events.find(e => e.id === editing) || {}).done : false };
+  events = events.filter(e => e.id !== v.id).concat(v); saveEv();
+  toast(editing ? tr('Saved') : tr('Added'));
+  editEvent(null); renderEvents();
+};
+$('eCancel').onclick = () => editEvent(null);
+function renderEvents() {
+  const now = new Date(), date = ymd(now);
+  const up = events.filter(e => e.date >= date && !(e.done && e.date < date)).sort((a, b) => a.date.localeCompare(b.date) || (a.p ?? 99) - (b.p ?? 99));
+  const past = events.filter(e => e.date < date).sort((a, b) => b.date.localeCompare(a.date));
+  $('evList').innerHTML = up.length ? up.map(e => eventRow(e, now, true)).join('') : `<div class="empty">${esc(tr('Nothing coming up. Add exams, tests and homework above.'))}</div>`;
+  $('pastList').innerHTML = past.map(e => eventRow(e, now, true)).join('');
+  $('pastSum').textContent = tr('Past ({0})', past.length);
+  $('pastBox').classList.toggle('hide', !past.length);
+}
+$('events').addEventListener('click', e => {
+  const t = e.target.closest('[data-del],[data-edit]'); if (!t) return;
+  if (t.dataset.del) { if (confirm(tr('Delete this?'))) { events = events.filter(x => x.id !== t.dataset.del); saveEv(); renderEvents(); } }
+  else { editEvent(events.find(x => x.id === t.dataset.edit)); $('events').scrollTo ? window.scrollTo({ top: 0, behavior: 'smooth' }) : null; }
+});
+$('events').addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.done; if (!id) return;
+  const ev = events.find(x => x.id === id); if (ev) { ev.done = e.target.checked; saveEv(); renderEvents(); }
+});
+$('evPage').onclick = () => {
+  const now = new Date(), date = ymd(now);
+  const up = events.filter(e => e.date >= date && !e.done).sort((a, b) => a.date.localeCompare(b.date));
+  if (!up.length) { toast(tr('Nothing coming up.')); return; }
+  const txt = tr('Coming up') + '\n' + up.map(e => {
+    const i = eventLesson(e);
+    return `• ${dateLabel(parseYmd(e.date))}${i != null ? ' (' + tr('lesson {0}', lessonNo(i)) + ')' : ''}: ${typeOf(e.type)[2]} ${tr(typeOf(e.type)[1])}${e.sub ? ' – ' + e.sub : ''}${e.title ? ': ' + e.title : ''}`;
+  }).join('\n');
+  if (A && A.insertText) { A.insertText(txt); toast(tr('Written on your page')); } else alert(txt);
+};
+
+// ---------- Setup ----------
+function renderSetup() {
+  $('days').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => `<label><input type="checkbox" data-day="${d}" ${tt.days.includes(d) ? 'checked' : ''}>${esc(dayName(d))}</label>`).join('');
+  $('bells').innerHTML = tt.bells.map((b, i) => `<div class="row"><span>${esc(tr('Lesson {0}', lessonNo(i)))}</span><input type="time" data-b="${i}" data-k="s" value="${b.s}"><input type="time" data-b="${i}" data-k="e" value="${b.e}"><button class="x" data-rm="${i}" aria-label="${esc(tr('Remove'))}">✕</button></div>`).join('')
+    || `<div class="empty">${esc(tr('No lessons yet.'))}</div>`;
+  $('first').value = String(tt.first || 0);
+}
+$('days').addEventListener('change', e => {
+  const d = +e.target.dataset.day;
+  tt.days = e.target.checked ? [...new Set([...tt.days, d])] : tt.days.filter(x => x !== d); saveTT();
+});
+$('bells').addEventListener('change', e => {
+  const i = e.target.dataset.b; if (i == null) return;
+  tt.bells[+i][e.target.dataset.k] = e.target.value;
+  // Keep the end after the start: moving the start keeps the lesson's length.
+  const b = tt.bells[+i];
+  if (e.target.dataset.k === 's' && toMin(b.e) <= toMin(b.s)) { b.e = hhmm(toMin(b.s) + 45); renderSetup(); }
+  saveTT();
+});
+$('bells').addEventListener('click', e => {
+  const t = e.target.closest('[data-rm]'); if (!t) return;
+  const i = +t.dataset.rm;
+  const used = Object.values(tt.grid).some(a => a && a[i] && a[i].sub);
+  if (used && !confirm(tr('Lesson {0} has classes in it. Remove it anyway?', lessonNo(i)))) return;
+  tt.bells.splice(i, 1);
+  for (const d in tt.grid) if (tt.grid[d]) tt.grid[d].splice(i, 1);
+  for (const ev of events) if (ev.p != null) { if (ev.p === i) ev.p = null; else if (ev.p > i) ev.p--; }
+  saveTT(); saveEv(); renderSetup();
+});
+$('addBell').onclick = () => {
+  const last = tt.bells[tt.bells.length - 1];
+  const len = last ? toMin(last.e) - toMin(last.s) : 45;
+  const s = last ? toMin(last.e) + 10 : 8 * 60;
+  tt.bells.push({ s: hhmm(s), e: hhmm(s + (len > 0 ? len : 45)) }); saveTT(); renderSetup();
+};
+$('first').onchange = () => { tt.first = +$('first').value; saveTT(); renderSetup(); };
+$('gen').onclick = () => {
+  const start = toMin($('gStart').value), n = Math.min(16, Math.max(1, +$('gCount').value || 8)), len = Math.max(5, +$('gLen').value || 45);
+  const brk = Math.max(0, +$('gBrk').value || 0), after = +$('gLongAfter').value || 0, long = Math.max(0, +$('gLong').value || 0);
+  if (isNaN(start)) return;
+  if (tt.bells.length && !confirm(tr('Replace the current lesson times? Your subjects stay in their lessons.'))) return;
+  tt.bells = []; let t = start;
+  for (let i = 0; i < n; i++) { tt.bells.push({ s: hhmm(t), e: hhmm(t + len) }); t += len + (after && i + (+tt.first || 0) === after ? long : brk); }
+  saveTT(); renderSetup(); toast(tr('Lesson times set'));
+};
+$('aiRead').onclick = async () => {
+  if (!A || !A.ask) { $('aiState').textContent = tr('AI is not available here.'); return; }
+  const img = (A.selectionImage && A.selectionImage()) ? 'selection' : 'page';
+  $('aiRead').disabled = true; $('aiState').textContent = tr('Reading…');
+  try {
+    const r = await A.ask('Read the school timetable in this image. Reply with only JSON, no other text, in this shape: ' +
+      '{"first":1,"times":[["08:00","08:45"],...],"days":{"1":[{"subject":"Math","room":"12","teacher":""},null,...],...}} ' +
+      'where "first" is the number of the first lesson (0 or 1), "times" are the lesson start and end times in 24-hour HH:MM in order, ' +
+      'and "days" maps ISO weekday numbers (1 = Monday … 7 = Sunday) to one entry per lesson in "times" (null when there is no lesson). ' +
+      'Keep subject names, rooms and teachers exactly as written (empty string when missing). If times are not shown, give your best guess of a typical school day.',
+      { image: img });
+    const txt = (typeof r === 'string' ? r : (r && r.text) || '').replace(/```(?:json)?/gi, '');
+    const j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    if (!Array.isArray(j.times) || !j.days) throw new Error(tr('The AI did not return a timetable.'));
+    const bells = j.times.filter(x => Array.isArray(x) && !isNaN(toMin(x[0])) && !isNaN(toMin(x[1]))).map(([s, e]) => ({ s: hhmm(toMin(s)), e: hhmm(toMin(e)) }));
+    const grid = {}, days = [];
+    for (const [k, arr] of Object.entries(j.days)) {
+      const d = +k; if (!(d >= 1 && d <= 7) || !Array.isArray(arr)) continue;
+      grid[d] = bells.map((_, i) => { const l = arr[i]; return l && l.subject ? { sub: String(l.subject).trim(), room: String(l.room || '').trim(), teacher: String(l.teacher || '').trim() } : null; });
+      if (grid[d].some(Boolean)) days.push(d);
+    }
+    if (!bells.length || !days.length) throw new Error(tr('The AI did not return a timetable.'));
+    if (!confirm(tr('Found {0} lessons on {1} days. Replace your timetable with it?', bells.length, days.length))) { $('aiState').textContent = ''; return; }
+    tt = { bells, days: days.sort(), grid, first: j.first === 0 ? 0 : 1 }; saveTT(); refreshSubs(); renderSetup();
+    $('aiState').textContent = tr('Done. Check it in the Week tab.');
+  } catch (e) { $('aiState').textContent = tr('Could not read it: {0}', e.message || e); }
+  finally { $('aiRead').disabled = false; }
+};
+$('exp').onclick = () => { $('backup').value = JSON.stringify({ tt, events }); $('backup').select(); };
+$('imp').onclick = () => {
+  try {
+    const j = JSON.parse($('backup').value);
+    if (!j.tt || !Array.isArray(j.tt.bells)) throw new Error();
+    if (!confirm(tr('Replace your timetable and exams with this backup?'))) return;
+    tt = Object.assign(defaults(), j.tt); events = Array.isArray(j.events) ? j.events : []; saveTT(); saveEv(); refreshSubs(); renderSetup(); toast(tr('Restored'));
+  } catch { alert(tr('That is not a timetable backup.')); }
+};
+$('wipe').onclick = () => { if (confirm(tr('Clear all lessons from the timetable? Lesson times and exams stay.'))) { tt.grid = {}; saveTT(); refreshSubs(); toast(tr('Cleared')); } };
+
+// ---------- tabs & clock ----------
+function refreshSubs() { $('subs').innerHTML = subjects().map(s => `<option value="${esc(s)}">`).join(''); }
+let tab = 'now';
+const R = { now: renderNow, week: renderWeek, events: renderEvents, setup: renderSetup };
+function showTab(id) {
+  tab = id;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  Object.keys(R).forEach(k => $(k).classList.toggle('hide', k !== id));
+  R[id]();
+  try { localStorage.setItem('tt-tab', id); } catch {}
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.t));
+refreshSubs(); editEvent(null);
+const hasLessons = Object.values(tt.grid).some(a => (a || []).some(l => l && l.sub));
+showTab(hasLessons ? 'now' : 'week');
+let lastMin = -1;
+setInterval(() => {
+  if (tab === 'now') renderNow();
+  else if (tab === 'week') { const m = new Date().getMinutes(); if (m !== lastMin) { lastMin = m; if (!document.activeElement || !document.activeElement.closest('#cellEd')) renderWeek(); } }
+}, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) R[tab](); });
+
+})();
+</script>
+</body>
+</html>

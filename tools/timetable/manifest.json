@@ -1,0 +1,10 @@
+{
+  "id": "timetable",
+  "name": "Timetable",
+  "description": "Your school week: lesson times, subjects, rooms and teachers. Highlights the class you're in right now, counts down to the break and to when you're free, and keeps exams and homework on the right lesson.",
+  "entry": "index.html",
+  "icon": "calendar",
+  "version": "1.0.0",
+  "author": "Adv Notes",
+  "category": "Study"
+}

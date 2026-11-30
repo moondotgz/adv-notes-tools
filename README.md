@@ -35,7 +35,7 @@ CI fails if `index.json` doesn't match the tool folders.
 }
 ```
 
-`icon` is one of: calculate, book, chat, science, functions, translate, timer, map, extension. `category` groups tools into filter chips.
+`icon` is one of: calculate, book, chat, science, functions, translate, timer, calendar (app 1.9.3+), map, extension. `category` groups tools into filter chips.
 
 [`template/`](template) is a complete example tool to copy. The JavaScript API tools get (`AdvNotes.insertText`, `AdvNotes.ask`, storage, file picker…) is documented in [docs/TOOLS.md](https://github.com/moondotgz/adv-notes/blob/main/docs/TOOLS.md) in the app repository. Load it with `<script src="../lib/advnotes.js"></script>`; the app serves that path.
 
