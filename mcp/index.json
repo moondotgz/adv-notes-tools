@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "servers": [
+    {
+      "id": "deepwiki",
+      "name": "DeepWiki",
+      "description": "Ask questions about any public GitHub repository and read its generated documentation.",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "auth": "none",
+      "homepage": "https://deepwiki.com",
+      "verified": false
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "description": "Up-to-date documentation and code examples for programming libraries and frameworks.",
+      "url": "https://mcp.context7.com/mcp",
+      "auth": "optional",
+      "tokenHelp": "Works without a key (rate-limited). A free API key from context7.com raises the limits.",
+      "homepage": "https://context7.com",
+      "verified": false
+    },
+    {
+      "id": "mslearn",
+      "name": "Microsoft Learn",
+      "description": "Search and read Microsoft's official documentation (Azure, .NET, Windows, Office, …).",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "auth": "none",
+      "homepage": "https://learn.microsoft.com",
+      "verified": false
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "description": "Search models, datasets, Spaces and papers on the Hugging Face Hub.",
+      "url": "https://huggingface.co/mcp",
+      "auth": "optional",
+      "tokenHelp": "Optional: a read token from huggingface.co/settings/tokens adds your own repos and higher limits.",
+      "homepage": "https://huggingface.co/settings/mcp",
+      "verified": true
+    },
+    {
+      "id": "aws-knowledge",
+      "name": "AWS Knowledge",
+      "description": "Search and read AWS documentation, regional availability and best practices.",
+      "url": "https://knowledge-mcp.global.api.aws",
+      "auth": "none",
+      "homepage": "https://awslabs.github.io/mcp/",
+      "verified": true
+    },
+    {
+      "id": "cloudflare-docs",
+      "name": "Cloudflare Docs",
+      "description": "Search Cloudflare's developer documentation.",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "auth": "none",
+      "homepage": "https://developers.cloudflare.com",
+      "verified": false
+    },
+    {
+      "id": "astro-docs",
+      "name": "Astro Docs",
+      "description": "Search the Astro web framework documentation.",
+      "url": "https://mcp.docs.astro.build/mcp",
+      "auth": "none",
+      "homepage": "https://docs.astro.build",
+      "verified": false
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Read and manage your GitHub repositories, issues and pull requests.",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "auth": "token",
+      "tokenHelp": "Needs a personal access token (github.com/settings/tokens). Use a fine-grained, read-only token unless you want the AI to change things.",
+      "homepage": "https://github.com/github/github-mcp-server",
+      "verified": false
+    }
+  ]
+}

@@ -54,3 +54,10 @@ list and store) and `"machineTranslated": true` for unreviewed machine translati
   data tables can be marked for the extractor with `/* i18n: cols 0,1 */`, `/* i18n: keys */` or `/* i18n: 'A', 'B' */`.
 - `python3 scripts/i18n.py` writes `i18n/en.json` (the template) for every tool; `--check` lists missing strings.
   To start a language, copy a tool's `en.json` to `<tag>.json` and fill it in.
+
+## MCP servers
+
+`mcp/index.json` lists remote MCP servers the app offers under Settings → AI → Browse MCP servers. Each entry has
+`id`, `name`, `description`, `url` (a Streamable HTTP endpoint), `auth` (`none`, `optional` or `token`), an optional
+`tokenHelp` and `homepage`, and `verified` (whether it was checked to answer the MCP handshake). Phones can't run
+stdio servers, so only remote ones belong here.
