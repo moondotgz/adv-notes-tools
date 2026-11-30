@@ -106,6 +106,8 @@
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 6px; }
   .chips button { min-height:34px; padding:6px 12px; border-radius:10px; background:transparent; color:var(--fg); border:1px solid var(--outline); font-weight:500; }
   .chips button.on { background:var(--tonal); color:var(--on-tonal); border-color:transparent; font-weight:600; }
+  .sugg button { border-left:4px solid var(--c); }
+  .sugg:empty { display:none; }
   details summary { cursor:pointer; color:var(--muted); font-size:14px; padding:6px 0; }
   .empty { text-align:center; color:var(--muted); padding:18px 8px; }
 </style>
@@ -128,7 +130,8 @@
   <div class="muted" id="gridHint" style="margin-top:6px">Tap a lesson to edit it.</div>
   <div class="card hide" id="cellEd">
     <h2 id="cellTitle"></h2>
-    <input id="cSub" list="subs" placeholder="Subject">
+    <div class="chips sugg" id="cSugg"></div>
+    <input id="cSub" placeholder="Subject" autocomplete="off">
     <div class="row"><input id="cRoom" placeholder="Room"><input id="cTeacher" placeholder="Teacher"></div>
     <div class="row"><button id="cSave">Save</button><button class="ghost" id="cExam">Add exam here</button><button class="ghost" id="cClear">Clear</button></div>
   </div>
@@ -140,7 +143,8 @@
     <h2 id="evTitle">Add an exam or homework</h2>
     <div class="chips" id="eType"></div>
     <div class="row"><input id="eDate" type="date"></div>
-    <div class="row"><input id="eSub" list="subs" placeholder="Subject"><select id="eLesson"></select></div>
+    <div class="chips sugg" id="eSugg"></div>
+    <div class="row"><input id="eSub" placeholder="Subject" autocomplete="off"><select id="eLesson"></select></div>
     <input id="eTitle" placeholder="Topic (e.g. Chapter 4: quadratic equations)">
     <textarea id="eNotes" placeholder="Notes (optional)" style="min-height:60px;margin-top:8px"></textarea>
     <div class="row"><button id="eSave">Add</button><button class="ghost hide" id="eCancel">Cancel</button></div>
@@ -183,7 +187,6 @@
   <div class="row"><button class="ghost" id="wipe">Clear the timetable</button></div>
 </div>
 
-<datalist id="subs"></datalist>
 
 <script src="../lib/advnotes.js"></script>
 <script>
@@ -386,7 +389,7 @@ function openCell(dow, i) {
   sel = { dow, i };
   const l = (tt.grid[dow] || [])[i] || {};
   $('cellTitle').textContent = tr('{0}, lesson {1} ({2}–{3})', dayName(dow), lessonNo(i), tt.bells[i].s, tt.bells[i].e);
-  $('cSub').value = l.sub || ''; $('cRoom').value = l.room || ''; $('cTeacher').value = l.teacher || '';
+  $('cSub').value = l.sub || ''; $('cRoom').value = l.room || ''; $('cTeacher').value = l.teacher || ''; suggest('cSub', 'cSugg');
   $('cellEd').classList.remove('hide');
   renderWeek();
   $('cellEd').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -463,7 +466,7 @@ function lessonOptions(selected) {
 function editEvent(ev, preset) {
   editing = ev ? ev.id : null;
   const v = ev || Object.assign({ type: 'exam', date: ymd(addDays(new Date(), 1)), sub: '', p: null, title: '', notes: '' }, preset || {});
-  setType(v.type); $('eDate').value = v.date; $('eSub').value = v.sub || ''; lessonOptions(v.p);
+  setType(v.type); $('eDate').value = v.date; $('eSub').value = v.sub || ''; suggest('eSub', 'eSugg'); lessonOptions(v.p);
   $('eTitle').value = v.title || ''; $('eNotes').value = v.notes || '';
   $('eSave').textContent = ev ? tr('Save') : tr('Add');
   $('evTitle').textContent = ev ? tr('Edit') : tr('Add an exam or homework');
@@ -594,7 +597,22 @@ $('imp').onclick = () => {
 $('wipe').onclick = () => { if (confirm(tr('Clear all lessons from the timetable? Lesson times and exams stay.'))) { tt.grid = {}; saveTT(); refreshSubs(); toast(tr('Cleared')); } };
 
 // ---------- tabs & clock ----------
-function refreshSubs() { $('subs').innerHTML = subjects().map(s => `<option value="${esc(s)}">`).join(''); }
+// Your subjects as chips above the field (Android's own suggestion list ends up under the keyboard).
+function suggest(inputId, boxId) {
+  const q = $(inputId).value.trim().toLowerCase();
+  const list = subjects().filter(x => !q || (x.toLowerCase().includes(q) && x.toLowerCase() !== q)).slice(0, 16);
+  $(boxId).innerHTML = list.map(x => `<button type="button" style="--c:${col(x)}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
+}
+for (const [i, b] of [['cSub', 'cSugg'], ['eSub', 'eSugg']]) {
+  $(i).addEventListener('input', () => suggest(i, b));
+  $(i).addEventListener('focus', () => { suggest(i, b); setTimeout(() => $(b).scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); });
+  $(b).addEventListener('pointerdown', e => e.preventDefault());   // keep the keyboard open
+  $(b).addEventListener('click', e => {
+    const c = e.target.closest('[data-s]'); if (!c) return;
+    $(i).value = c.dataset.s; $(i).dispatchEvent(new Event('change')); suggest(i, b);
+  });
+}
+function refreshSubs() { suggest('cSub', 'cSugg'); suggest('eSub', 'eSugg'); }
 let tab = 'now';
 const R = { now: renderNow, week: renderWeek, events: renderEvents, setup: renderSetup };
 function showTab(id) {
