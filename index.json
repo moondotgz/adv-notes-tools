@@ -684,30 +684,30 @@
       "name": "Tamagotchi",
       "description": "A virtual pet that lives next to your notes: feed it, play, clean up and let it sleep. It keeps getting hungry while you're away.",
       "icon": "extension",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "author": "Adv Notes",
       "category": "Fun",
       "path": "tools/tamagotchi",
       "files": [
         {
           "path": "index.html",
-          "size": 11876,
-          "sha256": "8f032984b462ad81059b60885db4a2ad3e25871358cf020fa99f61a0aeaadce5"
+          "size": 13530,
+          "sha256": "93d716a394e68ae1f8577ddd740d1487cb8c1cfbb062d3f02fafb32f66cef3e6"
         },
         {
           "path": "manifest.json",
           "size": 315,
-          "sha256": "6e5bcc49a42d11f73e47ee29d102760c11a0029765f3e73f5de2b083d3504858"
+          "sha256": "14e59579a12b0e02f15e77a79b254d008ca4fa14036c21723721c466b0e1fd05"
         },
         {
           "path": "i18n/en.json",
-          "size": 1053,
-          "sha256": "2420184c91b11e01694b242268e2599f94cc701a0da3b876f6f65b6c6bdf5acb"
+          "size": 1073,
+          "sha256": "5562f6d4a3d9fe43e0551714c256743b14c32aa441f144d21a2f8be5f7d7424e"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1707,
-          "sha256": "bf1f6db133bacc5bfb2dea6f00ebc204bc82d7d063d3b56897356aa1eb499f7b"
+          "size": 1741,
+          "sha256": "c3c8784a35f219559dcdde4b7ef5a5ef9bb72b23b168b5df8e41249f9426bc30"
         }
       ],
       "i18n": {
@@ -722,20 +722,20 @@
       "name": "Timetable",
       "description": "Your school week: lesson times, subjects, rooms and teachers. Highlights the class you're in right now, counts down to the break and to when you're free, and keeps exams and homework on the right lesson.",
       "icon": "calendar",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/timetable",
       "files": [
         {
           "path": "index.html",
-          "size": 41139,
-          "sha256": "e77ec605b2729d0e83b9b113e5ee14266aef8b151d53ffbe80c022e724499f79"
+          "size": 41760,
+          "sha256": "3e2d78e5e64c9791e88d38f8fe64a51dd06af8374ab085d818a685c96886a516"
         },
         {
           "path": "manifest.json",
           "size": 388,
-          "sha256": "7053d76b4b2082ec863198cb12c766ef0abcb41bdc00300f42370e539d58cd10"
+          "sha256": "e5b9de71f9828d41a71e9cbc645ac5d92c2d8990dc0e731753e817eea65be604"
         },
         {
           "path": "i18n/en.json",

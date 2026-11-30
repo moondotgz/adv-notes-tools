@@ -103,6 +103,9 @@
   .days { display:flex; flex-wrap:wrap; gap:6px; }
   .days label { display:flex; gap:6px; align-items:center; background:var(--field); border-radius:16px; padding:6px 12px; font-size:14px; }
   label.muted input, label.muted select { margin-top:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 6px; }
+  .chips button { min-height:34px; padding:6px 12px; border-radius:10px; background:transparent; color:var(--fg); border:1px solid var(--outline); font-weight:500; }
+  .chips button.on { background:var(--tonal); color:var(--on-tonal); border-color:transparent; font-weight:600; }
   details summary { cursor:pointer; color:var(--muted); font-size:14px; padding:6px 0; }
   .empty { text-align:center; color:var(--muted); padding:18px 8px; }
 </style>
@@ -135,7 +138,8 @@
 <div id="events" class="hide">
   <div class="card">
     <h2 id="evTitle">Add an exam or homework</h2>
-    <div class="row"><select id="eType"></select><input id="eDate" type="date"></div>
+    <div class="chips" id="eType"></div>
+    <div class="row"><input id="eDate" type="date"></div>
     <div class="row"><input id="eSub" list="subs" placeholder="Subject"><select id="eLesson"></select></div>
     <input id="eTitle" placeholder="Topic (e.g. Chapter 4: quadratic equations)">
     <textarea id="eNotes" placeholder="Notes (optional)" style="min-height:60px;margin-top:8px"></textarea>
@@ -448,7 +452,10 @@ function textTimetable() {
 
 // ---------- Exams & homework ----------
 let editing = null;
-$('eType').innerHTML = TYPES.map(([k, n, i]) => `<option value="${k}">${i} ${esc(tr(n))}</option>`).join('');
+let eType = 'exam';
+$('eType').innerHTML = TYPES.map(([k, n, i]) => `<button type="button" data-type="${k}">${i} ${esc(tr(n))}</button>`).join('');
+function setType(k) { eType = k; $('eType').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.type === k)); }
+$('eType').onclick = e => { const b = e.target.closest('[data-type]'); if (b) setType(b.dataset.type); };
 function lessonOptions(selected) {
   $('eLesson').innerHTML = `<option value="">${esc(tr('Lesson: automatic'))}</option>` + tt.bells.map((b, i) => `<option value="${i}">${esc(tr('Lesson {0}', lessonNo(i)))} · ${b.s}</option>`).join('');
   $('eLesson').value = selected == null ? '' : String(selected);
@@ -456,7 +463,7 @@ function lessonOptions(selected) {
 function editEvent(ev, preset) {
   editing = ev ? ev.id : null;
   const v = ev || Object.assign({ type: 'exam', date: ymd(addDays(new Date(), 1)), sub: '', p: null, title: '', notes: '' }, preset || {});
-  $('eType').value = v.type; $('eDate').value = v.date; $('eSub').value = v.sub || ''; lessonOptions(v.p);
+  setType(v.type); $('eDate').value = v.date; $('eSub').value = v.sub || ''; lessonOptions(v.p);
   $('eTitle').value = v.title || ''; $('eNotes').value = v.notes || '';
   $('eSave').textContent = ev ? tr('Save') : tr('Add');
   $('evTitle').textContent = ev ? tr('Edit') : tr('Add an exam or homework');
@@ -465,7 +472,7 @@ function editEvent(ev, preset) {
 $('eSave').onclick = () => {
   if (!$('eDate').value) { $('eErr').textContent = tr('Pick a date.'); return; }
   if (!$('eSub').value.trim() && !$('eTitle').value.trim()) { $('eErr').textContent = tr('Add a subject or a topic.'); return; }
-  const v = { id: editing || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: $('eType').value, date: $('eDate').value,
+  const v = { id: editing || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: eType, date: $('eDate').value,
     sub: $('eSub').value.trim(), p: $('eLesson').value === '' ? null : +$('eLesson').value, title: $('eTitle').value.trim(), notes: $('eNotes').value.trim(),
     done: editing ? !!(events.find(e => e.id === editing) || {}).done : false };
   events = events.filter(e => e.id !== v.id).concat(v); saveEv();
