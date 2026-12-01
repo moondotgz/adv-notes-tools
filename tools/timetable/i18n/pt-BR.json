@@ -119,5 +119,14 @@
   "Project": "Trabalho",
   "Presentation": "Apresentação",
   "Other": "Outro",
-  "{0} h": "{0} h"
+  "{0} h": "{0} h",
+  "Every week": "Toda semana",
+  "A substitution changes only this day: another subject, teacher or room, or a cancelled lesson.": "Uma substituição muda só este dia: outra matéria, professor(a) ou sala, ou uma aula cancelada.",
+  "Note (e.g. with class 2B, bring the lab coat)": "Observação (ex.: com a turma 2B, levar o jaleco)",
+  "Lesson cancelled": "Aula cancelada",
+  "Back to normal": "Voltar ao normal",
+  "substitution": "substituição",
+  "cancelled": "cancelada",
+  "instead of {0}": "no lugar de {0}",
+  "Only on {0}": "Só em {0}"
 }

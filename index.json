@@ -722,30 +722,30 @@
       "name": "Timetable",
       "description": "Your school week: lesson times, subjects, rooms and teachers. Highlights the class you're in right now, counts down to the break and to when you're free, and keeps exams and homework on the right lesson.",
       "icon": "calendar",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/timetable",
       "files": [
         {
           "path": "index.html",
-          "size": 43575,
-          "sha256": "e6a043cc12117ebe7779c7712509c86a2e663e3d2885ea2123e87ce46428b5f7"
+          "size": 48745,
+          "sha256": "bb1a3218a81f8bae78af093719f1aca47918929316238d75b6df2d9c877f239e"
         },
         {
           "path": "manifest.json",
           "size": 388,
-          "sha256": "ae9cfc87340495715388ec2550084daabc81d4add16eadff65e3dc7ca01216e0"
+          "sha256": "1a52115edca446c0c38aceac7a1338f3543d44f349ec63be0d0edd99090f9f3c"
         },
         {
           "path": "i18n/en.json",
-          "size": 3402,
-          "sha256": "fd66e7e1311a5b046ea11618440401c30f049d901dc2898b7530e1a571f4e09e"
+          "size": 3717,
+          "sha256": "4b025c7c0b89709b7b9425d66240d96829db4bcb5e5f3251484e2052efe87628"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 5669,
-          "sha256": "5ac471ebbc714e89efcf3e08ff749404a62e931308cbe0df103ad1681b0dd136"
+          "size": 6221,
+          "sha256": "299414df2bb8b861878de50dac49cd9549e3de7c130955a63512fd339ebbe33d"
         }
       ],
       "i18n": {
