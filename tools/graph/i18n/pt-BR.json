@@ -32,5 +32,6 @@
   "Unknown name \"{0}\"": "Nome desconhecido \"{0}\"",
   "(optional)": "(opcional)",
   "x max must be bigger than x min": "x máx precisa ser maior que x mín",
-  "Best fit:": "Melhor ajuste:"
+  "Best fit:": "Melhor ajuste:",
+  "Graph preview": "Prévia do gráfico"
 }

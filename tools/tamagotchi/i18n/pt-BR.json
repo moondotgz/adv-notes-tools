@@ -38,5 +38,7 @@
   "hunger {0}%, happiness {1}%, energy {2}%": "fome {0}%, felicidade {1}%, energia {2}%",
   "Written on your page.": "Escrito na sua página.",
   "{0} chirps happily.": "{0} pia feliz.",
-  "Change pet": "Trocar bichinho"
+  "Change pet": "Trocar bichinho",
+  "Start over": "Recomeçar",
+  "Pet {0}": "Fazer carinho em {0}"
 }

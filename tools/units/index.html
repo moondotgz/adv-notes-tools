@@ -58,9 +58,9 @@
 
 <div class="row" id="cats" style="flex-wrap:wrap"></div>
 <div class="card">
-  <div class="row"><input id="a" inputmode="decimal"><select id="ua"></select></div>
-  <div class="row"><button class="ghost fit" id="swap" title="Swap">⇅</button><span></span></div>
-  <div class="row"><input id="b" inputmode="decimal"><select id="ub"></select></div>
+  <div class="row"><input id="a" inputmode="decimal" aria-label="From value"><select id="ua" aria-label="From unit"></select></div>
+  <div class="row"><button class="ghost fit" id="swap" title="Swap" aria-label="Swap">⇅</button><span></span></div>
+  <div class="row"><input id="b" inputmode="decimal" aria-label="To value"><select id="ub" aria-label="To unit"></select></div>
 </div>
 <div class="row"><button id="w">Write on page</button></div>
 <div id="all" class="card"></div>
@@ -113,7 +113,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });

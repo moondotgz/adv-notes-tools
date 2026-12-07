@@ -13,8 +13,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 13645,
-          "sha256": "178140fd66d98745e09186169b37d6600955f6999a48a647d7c7411c4f0c8ea8"
+          "size": 13973,
+          "sha256": "8ccc68e1946144ba70d1e7d449181351ef6258cc14d2f8e07d140f943e356dc8"
         },
         {
           "path": "manifest.json",
@@ -51,8 +51,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 13313,
-          "sha256": "9f7bbffba48abcde1894b9e5c3bb6f0fa7d9f31fb9afd74b19d201fdbd995a17"
+          "size": 13369,
+          "sha256": "b5f541720108151df13bdbbcb66b259ae65a17ffb9ef7cb682fb0494a8b67f64"
         },
         {
           "path": "manifest.json",
@@ -89,8 +89,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 36800,
-          "sha256": "59aa72609519ab65ba3b27f71758872fa394e1ca6ab6685b2421c662b208f923"
+          "size": 37183,
+          "sha256": "e7b2f06b81ef5f104808ca244758a4107081738bcc19b1d312cdaa1735475d96"
         },
         {
           "path": "manifest.json",
@@ -137,8 +137,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 19321,
-          "sha256": "d7815d8525e22b56a66b8e759f437b8fa9ff5b2f0c2123a038f2d3d09fa0dee0"
+          "size": 19377,
+          "sha256": "4ed73d6c01e63394a823f3454474da8711a189f50cba4a6512a0e3ea043ef69a"
         },
         {
           "path": "manifest.json",
@@ -176,8 +176,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 9208,
-          "sha256": "5aaac39e4d7cd2ffc4d3123edb9003062bdc295832f348cdd68dcb68525af138"
+          "size": 9264,
+          "sha256": "7f3b510c8dbf8e6e2a544e4a0b0b8433dabc227595408e2365bd0abe0d5f617f"
         },
         {
           "path": "manifest.json",
@@ -214,8 +214,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 12608,
-          "sha256": "0067da18b00a8ae359035ae6bf7731ddb213f2daa54ee911babd91e640ecdcaf"
+          "size": 12732,
+          "sha256": "e49e6e8ff10cb281449174d16a88fceafa4b83f1b2c766b9b8b1b60600b7b6f3"
         },
         {
           "path": "manifest.json",
@@ -224,13 +224,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 1100,
-          "sha256": "d1fad2237f9467bc56197089ca07e4671818a4985dcfa6ee905e1d8d4846c6f9"
+          "size": 1141,
+          "sha256": "75a2b0e52837a1e49055c39ca3251bf53f09e3515c5bb8e27cbd68eb967e28ab"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1846,
-          "sha256": "c43c16aae33a54d6d16de747adaa39148a0c61d50798dfa74dc7a1d41d4527fd"
+          "size": 1911,
+          "sha256": "d8d65beacac0c3b1b8e4cfeed209c95311a9b80435413e7297670b5d4f13a06f"
         }
       ],
       "i18n": {
@@ -252,8 +252,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 12239,
-          "sha256": "c70f31ecd58b169cc45b6caaa38f6a1eb34d1a7d164e642d2b45cc6c58b901a0"
+          "size": 12295,
+          "sha256": "deb132a3c417ad2d4506d4be72c5c90bd1e75f24b5668a626f47894bdce1c560"
         },
         {
           "path": "manifest.json",
@@ -290,8 +290,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 11092,
-          "sha256": "606620ff13f0aa2c9ed86c349e783aec19fb10c4224dfad9f6094927f00f1f48"
+          "size": 11148,
+          "sha256": "8b2811e4f7db01d0b29df344919ca7c64928059daa5d1c7b4683cd179e829644"
         },
         {
           "path": "manifest.json",
@@ -328,8 +328,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 10202,
-          "sha256": "57703156fa42d5e68dbbfbeaaf91fc158f7d23d4a675c9392c175511f1858a79"
+          "size": 10258,
+          "sha256": "9e49aa4d39aa591ef76de7ea333cf8e4dd0ddfc800e2e3c60fa7ba59fb38ba26"
         },
         {
           "path": "manifest.json",
@@ -366,8 +366,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 17699,
-          "sha256": "484bde6fab982fa9821559ffd35b171affa3555a863565fabb0a7abfb4b028f5"
+          "size": 17793,
+          "sha256": "4385c297987770db50e3afbe957401fe8504089ff3341ea67b705424462b2feb"
         },
         {
           "path": "manifest.json",
@@ -376,13 +376,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 1074,
-          "sha256": "f167966591c80322b078f2cd038a95541da01f86b60dcc8e6539709a0b9c3102"
+          "size": 1097,
+          "sha256": "5c79e1563b049c1fca936d01e13082c50974e43b75ac0d8f24ae47426f02103c"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1862,
-          "sha256": "7e0603ae7ef0198c3072203704d23b7bca4980ba0308e395745c88f4acad8a3a"
+          "size": 1904,
+          "sha256": "e4b6ac2675141de9a4d5af545c94511cc7bfb441d267d93a0f24cebec217a922"
         }
       ],
       "i18n": {
@@ -404,8 +404,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 12582,
-          "sha256": "28efb72d16f6a6a2c729749ed934eacf4cc0bd756580a17d5240550c9e57e1e0"
+          "size": 12791,
+          "sha256": "cd2a83f2081f2ae26b966ed4075ec72fddc5a742002236ea299569ebff4692a2"
         },
         {
           "path": "manifest.json",
@@ -414,13 +414,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 1328,
-          "sha256": "51db54e424ba6a7935b4253f7ce56f4427774fd1bcdf3f25cbf658f9a82ff8e7"
+          "size": 1381,
+          "sha256": "091d8fadc44b9a07b7737ec8ba3372e3574d9e753637b0a331009be0f3a998c3"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 2254,
-          "sha256": "71e013bf4d7ac2bded4baafad638bdc0bf642611bd9236c1bf35b6770e9d56d5"
+          "size": 2342,
+          "sha256": "0541e75c2817de325b1efb675db4908919468f4ff44faadba394f6ed9c56a919"
         }
       ],
       "i18n": {
@@ -442,8 +442,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 14838,
-          "sha256": "a87a9cd8b970b6e31e61cce13b88773676d32f4bf928561744c1f2e97e84845a"
+          "size": 14926,
+          "sha256": "7bb4ec3fabb3f0cab980f77b71bf82c2741fb8887f4b827f8f461c20ee57f8e5"
         },
         {
           "path": "manifest.json",
@@ -480,8 +480,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 23861,
-          "sha256": "fe00f13bf6f0ce979f9d6bfebf73ff7505697e6d87b319bf928ddb8565fd26b1"
+          "size": 24184,
+          "sha256": "859b669e25fe0d73edfcfa0bdc1f6e09d674d3d2dd0c9ad8bc7db53b475d27a2"
         },
         {
           "path": "manifest.json",
@@ -538,8 +538,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 21493,
-          "sha256": "bc31d7d8d2fe74423ad768b416b77dcf16ee728e06f0be6b9be8c74b58e8eba3"
+          "size": 21549,
+          "sha256": "a3fc6495757bf4e19d06b69370ed6ff472d6c7900fd02a322840a8410a964272"
         },
         {
           "path": "manifest.json",
@@ -577,8 +577,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 11964,
-          "sha256": "5d19f9919295c5f15718e5e87091c7dd61fc300f5cf0af1dbaf9ed63ccd7432a"
+          "size": 12097,
+          "sha256": "5c7d829f6c42454469c254a492db6014d96791ca312b470ec4bfcffe9ac19bfa"
         },
         {
           "path": "manifest.json",
@@ -587,13 +587,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 1077,
-          "sha256": "77d1a4fef7d6e2919d258c456de7724297a78062ce31eae81e545de516828931"
+          "size": 1142,
+          "sha256": "5ba5df968f5e5c933fa14a7264da659ffa4fd9057a471a3d144a6d90ded02fc8"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1772,
-          "sha256": "7e46643e8917441157f441f2f3941f4474ad3dcac22fca37b4423e9e2cf09bf9"
+          "size": 1873,
+          "sha256": "12db5977a2b2c09450d960e390027319da5b8f2fd66518a1b45b28b21581b40a"
         }
       ],
       "i18n": {
@@ -615,8 +615,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 10425,
-          "sha256": "f862a82cab716e51ee2f89614f5d46d28ecdfb32a8e368ca290237f8bbc9430e"
+          "size": 10749,
+          "sha256": "f0bdec5806908a65ed72811abbb3b0036efeefc73ab496acf3c0f7b435bd4f9e"
         },
         {
           "path": "manifest.json",
@@ -625,13 +625,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 688,
-          "sha256": "3bd8ac55732d0223a070641a7cda37f433a9ae38ec1fd27aaad4667b8b8a535b"
+          "size": 732,
+          "sha256": "c12fdc21c2264df511c486ef59712c36363bad309f674538dc28f7fd68efc5be"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1211,
-          "sha256": "8bba485ef5e10cffc36ddc7746c54a717283a1024a71bcd9157a9c287b359775"
+          "size": 1281,
+          "sha256": "4f5ed79c3dce0ad3858957ae7e330f186d002db749ea8b64942c3230ac636b5f"
         }
       ],
       "i18n": {
@@ -653,8 +653,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 11271,
-          "sha256": "1026dac5a7a464f8665320dbd6077c2ed9150267a33c627475b41a96e139911c"
+          "size": 11466,
+          "sha256": "717d08a62550378a56093dc81685b94c0d4df53ba6355a5f6c73ef03dcd91e09"
         },
         {
           "path": "manifest.json",
@@ -663,13 +663,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 819,
-          "sha256": "13a4b3f25b894b3c7e4857330048d9f3dbc4d0f729569917c7ba16b47ed529e4"
+          "size": 871,
+          "sha256": "6f6a50302f003e639b931a02156b8bf1c2a1490e7956b47c404ee352a569c240"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1439,
-          "sha256": "60a0e611a178176c78e6ffc6c87f73761378f9c7b68b523168ebb5be3203c5de"
+          "size": 1529,
+          "sha256": "04d23d2ca59330bffc935891398eb260d71a42f10c32534ddea07eb60ab45ff7"
         }
       ],
       "i18n": {
@@ -691,8 +691,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 13530,
-          "sha256": "93d716a394e68ae1f8577ddd740d1487cb8c1cfbb062d3f02fafb32f66cef3e6"
+          "size": 13670,
+          "sha256": "9b271fe5a68f5c1a796ca64f1a5ec95869034977d1493f9752090968cc2b6cfc"
         },
         {
           "path": "manifest.json",
@@ -701,13 +701,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 1073,
-          "sha256": "5562f6d4a3d9fe43e0551714c256743b14c32aa441f144d21a2f8be5f7d7424e"
+          "size": 1110,
+          "sha256": "3589f41dea9c00779cb3ec9540c58e296ae061d1c48aa81b09989485264e368c"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1741,
-          "sha256": "c3c8784a35f219559dcdde4b7ef5a5ef9bb72b23b168b5df8e41249f9426bc30"
+          "size": 1808,
+          "sha256": "ada02aa5e12bb243992be3f67d3e455230abce582d49f625fb376bbd59e0bdce"
         }
       ],
       "i18n": {
@@ -729,8 +729,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 48745,
-          "sha256": "bb1a3218a81f8bae78af093719f1aca47918929316238d75b6df2d9c877f239e"
+          "size": 49362,
+          "sha256": "81d520084a1a84934d8769b131dbdec93ac3dcac124c3f0ebeeeb4cda9cdd88d"
         },
         {
           "path": "manifest.json",
@@ -739,13 +739,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 3717,
-          "sha256": "4b025c7c0b89709b7b9425d66240d96829db4bcb5e5f3251484e2052efe87628"
+          "size": 3812,
+          "sha256": "1e29d4046d7f2a9af2b7144cafa3da16c6e4541194c211087f54bd4959c6f653"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 6221,
-          "sha256": "299414df2bb8b861878de50dac49cd9549e3de7c130955a63512fd339ebbe33d"
+          "size": 6363,
+          "sha256": "a3bd99124c19df05e09bdda6e35afe45169b468094472448013ac243421cea0d"
         }
       ],
       "i18n": {
@@ -767,8 +767,8 @@
       "files": [
         {
           "path": "index.html",
-          "size": 10880,
-          "sha256": "122af9978abf8bd675c948d214225246a6dbc8b0b20c5d40130f3f894e3f168c"
+          "size": 11044,
+          "sha256": "65f5a7acc2de88cfca43431e7f904ff673833ab177fbb2c98c05495cb7ba2f00"
         },
         {
           "path": "manifest.json",
@@ -777,13 +777,13 @@
         },
         {
           "path": "i18n/en.json",
-          "size": 737,
-          "sha256": "055269d28434fff343c0ec34a66d0218859333a0a9dea1986914be45a3afa335"
+          "size": 811,
+          "sha256": "102eec61ad1f21964c3f14ae7996a405b5f4c7a26a211d5ceb563bcb10bc5360"
         },
         {
           "path": "i18n/pt-BR.json",
-          "size": 1255,
-          "sha256": "c493ec0a509fa26c1a7cf0a2b6d89a9353e8bdfc3e535022e822d80ff7c39bc1"
+          "size": 1395,
+          "sha256": "820e9c715ee14ee140878b186999e602a84d9ade676a8ac5711662fa8a06723e"
         }
       ],
       "i18n": {

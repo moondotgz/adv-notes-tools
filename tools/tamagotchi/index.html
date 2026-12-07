@@ -57,7 +57,7 @@
 <body>
   <div class="screen" id="screen">
     <div id="bubble"></div>
-    <div id="petBox"><div id="pet" class="idle">🥚</div><div id="mood"></div></div>
+    <div id="petBox"><div id="pet" class="idle" role="button">🥚</div><div id="mood"></div></div>
     <div id="poops"></div>
   </div>
   <div id="meta"><span id="name"></span><span id="age"></span></div>
@@ -162,6 +162,7 @@
     $('pet').textContent = s.dead ? '🪦' : !s.hatched ? '🥚' : s.species;
     $('mood').textContent = s.dead || !s.hatched ? '' : face;
     $('pet').className = s.dead || s.sleeping ? '' : 'idle';
+    $('pet').setAttribute('aria-label', s.dead ? tr('Start over') : tr('Pet {0}', s.name));
     $('bubble').textContent = msg;
     $('screen').classList.toggle('night', s.sleeping);
     $('poops').textContent = '💩'.repeat(s.poops);
@@ -220,7 +221,7 @@
   };
 
   function renderSpecies() {
-    $('species').innerHTML = SPECIES.map(e => `<button class="${e === s.species ? 'on' : ''}" data-sp="${e}">${e}</button>`).join('');
+    $('species').innerHTML = SPECIES.map(e => `<button class="${e === s.species ? 'on' : ''}" aria-pressed="${e === s.species}" data-sp="${e}">${e}</button>`).join('');
   }
   $('pick').onclick = () => { $('species').hidden = !$('species').hidden; renderSpecies(); };
   $('species').onclick = e => {

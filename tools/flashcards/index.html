@@ -59,7 +59,7 @@
 
 <div id="review">
   <div class="muted" id="counts"></div>
-  <div class="card" id="face" style="min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;cursor:pointer"></div>
+  <div class="card" id="face" aria-live="polite" style="min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;cursor:pointer"></div>
   <div id="grades" class="row hide">
     <button class="ghost" data-g="0" style="color:var(--bad)">Again</button>
     <button class="ghost" data-g="1">Hard</button>
@@ -78,8 +78,8 @@
   <h2 style="margin-top:22px">Generate with AI</h2>
   <p class="muted">Reads your current page (or lasso selection) and writes cards from it.</p>
   <div class="row">
-    <select id="src"><option value="selection">Lasso selection</option><option value="page">Visible page</option></select>
-    <input id="n" type="number" min="1" max="20" value="8" class="fit" style="width:80px">
+    <select id="src" aria-label="Source"><option value="selection">Lasso selection</option><option value="page">Visible page</option></select>
+    <input id="n" aria-label="Number of cards" type="number" min="1" max="20" value="8" class="fit" style="width:80px">
   </div>
   <div class="row"><button id="gen">Generate cards</button></div>
   <div id="genout" class="muted"></div>
@@ -140,7 +140,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });

@@ -71,13 +71,13 @@
 <body>
 <div id="app">
   <div class="bar">
-    <button id="btnSide" title="Contents, bookmarks, search">☰</button>
-    <button id="btnHome" title="Library">⌂</button>
+    <button id="btnSide" title="Contents, bookmarks, search" aria-label="Contents, bookmarks, search">☰</button>
+    <button id="btnHome" title="Library" aria-label="Library">⌂</button>
     <div class="title" id="title">EPUB reader</div>
     <span class="pg" id="pct"></span>
     <button id="btnAa" title="Text size and theme">Aa</button>
-    <button id="btnBookmark" title="Bookmark this spot">☆</button>
-    <button id="btnMore" title="More">⋯</button>
+    <button id="btnBookmark" title="Bookmark this spot" aria-label="Bookmark this spot">☆</button>
+    <button id="btnMore" title="More" aria-label="More">⋯</button>
   </div>
   <div id="main">
     <div id="side">
@@ -94,10 +94,10 @@
       <div id="reader" class="hidden">
         <iframe id="frame" sandbox="allow-same-origin" title="Book"></iframe>
         <div class="nav">
-          <button id="prev" title="Previous chapter">◀</button>
+          <button id="prev" title="Previous chapter" aria-label="Previous chapter">◀</button>
           <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in book">
           <span class="where" id="where"></span>
-          <button id="next" title="Next chapter">▶</button>
+          <button id="next" title="Next chapter" aria-label="Next chapter">▶</button>
         </div>
       </div>
       <div id="ai"><div id="aiText"></div><div class="actions"><button id="aiInsert">Write on page</button><button id="aiClose">Close</button></div></div>
@@ -467,7 +467,7 @@ async function showHome() {
     ${files.map((f) => `<div class="file"><button class="open" data-name="${esc(f.name)}">${esc(f.name.replace(/\.epub$/i, ''))}
         <small>${f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB'}${docs[f.name] && docs[f.name].idx ? ` · chapter ${docs[f.name].idx + 1}` : ''}${
         docs[f.name] && (docs[f.name].bookmarks || []).length ? ` · ${docs[f.name].bookmarks.length} bookmark(s)` : ''}</small></button>
-        <button class="del" data-name="${esc(f.name)}" title="Remove">✕</button></div>`).join('')}</div>`;
+        <button class="del" data-name="${esc(f.name)}" title="Remove" aria-label="Remove">✕</button></div>`).join('')}</div>`;
   $('btnOpen').onclick = pick;
   $('home').querySelectorAll('button.open').forEach((b) => b.onclick = () => openFile(files.find((f) => f.name === b.dataset.name)));
   $('home').querySelectorAll('button.del').forEach((b) => b.onclick = async () => {
@@ -508,7 +508,7 @@ function labelFor(idx) {
   return best ? best.title : null;
 }
 function renderSide() {
-  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === state.tab));
+  document.querySelectorAll('.tabs button').forEach((b) => { const on = b.dataset.tab === state.tab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $('searchBox').classList.toggle('hidden', state.tab !== 'search');
   const list = $('sideList');
   const b = state.book;
@@ -526,7 +526,7 @@ function renderSide() {
     const bms = store.doc(state.file.name).bookmarks.slice().sort((a, c) => a.idx - c.idx || a.frac - c.frac);
     list.innerHTML = bms.length
       ? bms.map((m, i) => `<div class="file"><button class="open item" data-i="${i}"><span class="p">${Math.round(m.pct * 100)}%</span>${esc(m.label)}</button>
-          <button data-i="${i}" class="del" title="Delete">✕</button></div>`).join('')
+          <button data-i="${i}" class="del" title="Delete" aria-label="Delete">✕</button></div>`).join('')
       : '<div class="empty">No bookmarks yet. Tap ☆ in the top bar to bookmark where you are.</div>';
     list.querySelectorAll('.open').forEach((el) => el.onclick = () => { const m = bms[+el.dataset.i]; showChapter(m.idx, { frac: m.frac }); closeSideIfNarrow(); });
     list.querySelectorAll('.del').forEach((el) => el.onclick = () => {
@@ -573,7 +573,7 @@ function runSearch() {
 function nearBookmark() {
   return store.doc(state.file.name).bookmarks.find((m) => m.idx === state.cur && Math.abs(m.frac - state.frac) < 0.05);
 }
-function updateBookmarkBtn() { if (state.book) $('btnBookmark').textContent = nearBookmark() ? '★' : '☆'; }
+function updateBookmarkBtn() { if (state.book) $('btnBookmark').textContent = nearBookmark() ? '★' : '☆'; $('btnBookmark').setAttribute('aria-pressed', nearBookmark()); }
 $('btnBookmark').onclick = () => {
   if (!state.book) return;
   const d = store.doc(state.file.name);
@@ -596,7 +596,7 @@ function applyPrefs() {
     const styles = idoc.head.getElementsByTagName('style');
     if (styles.length) styles[styles.length - 1].textContent = css;
   }
-  document.querySelectorAll('#aaMenu [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === state.prefs.theme));
+  document.querySelectorAll('#aaMenu [data-theme]').forEach((b) => { const on = b.dataset.theme === state.prefs.theme; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
 $('btnAa').onclick = (e) => { e.stopPropagation(); closeMenus('aaMenu'); const m = $('aaMenu'); applyPrefs(); m.style.display = m.style.display === 'block' ? 'none' : 'block'; };
 $('aaMenu').onclick = (e) => e.stopPropagation();

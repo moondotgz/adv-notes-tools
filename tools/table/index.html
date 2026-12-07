@@ -59,14 +59,14 @@
 <body>
 
 <div class="card">
-  <div class="row"><label class="fit lab">Rows</label><input id="rows" type="number" min="1" max="30" value="4"><label class="fit lab">Columns</label><input id="cols" type="number" min="1" max="12" value="4"></div>
-  <div class="row"><label class="fit lab">Row height</label><input id="rh" type="range" min="30" max="120" value="56"><label class="fit lab">Column width</label><input id="cw" type="range" min="40" max="240" value="110"></div>
+  <div class="row"><label class="fit lab" for="rows">Rows</label><input id="rows" type="number" min="1" max="30" value="4"><label class="fit lab" for="cols">Columns</label><input id="cols" type="number" min="1" max="12" value="4"></div>
+  <div class="row"><label class="fit lab" for="rh">Row height</label><input id="rh" type="range" min="30" max="120" value="56"><label class="fit lab" for="cw">Column width</label><input id="cw" type="range" min="40" max="240" value="110"></div>
   <div class="row"><label class="fit"><input type="checkbox" id="hr" checked> Header row</label><label class="fit"><input type="checkbox" id="hc"> Header column</label><label class="fit"><input type="checkbox" id="outer" checked> Outer border</label></div>
   <div class="row"><label class="fit"><input type="checkbox" id="inner" checked> Inner lines</label><label class="fit"><input type="checkbox" id="first" > Wider first column</label></div>
 </div>
 <div class="muted">Type into cells (optional) — leave them empty to fill in by hand.</div>
 <div id="cells" class="cells"></div>
-<canvas id="cv"></canvas>
+<canvas id="cv" role="img" aria-label="Table preview"></canvas>
 <div class="row"><button id="place">Place on page</button><button class="ghost" id="clear">Clear cells</button></div>
 
 <script src="../lib/advnotes.js"></script>
@@ -117,7 +117,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });
@@ -140,7 +140,7 @@ function renderCells() {
   $('cells').style.gridTemplateColumns = `repeat(${st.cols}, minmax(60px, 1fr))`;
   let h = ''; for (let r = 0; r < st.rows; r++) for (let c = 0; c < st.cols; c++) {
     const head = (st.hr && r === 0) || (st.hc && c === 0);
-    h += `<input data-k="${r},${c}" value="${esc(st.cells[r + ',' + c] || '')}" placeholder="${head ? tr('header') : ''}" style="${head ? 'font-weight:600' : ''}">`;
+    h += `<input data-k="${r},${c}" aria-label="${esc(tr('Row {0}, column {1}', r + 1, c + 1))}" value="${esc(st.cells[r + ',' + c] || '')}" placeholder="${head ? tr('header') : ''}" style="${head ? 'font-weight:600' : ''}">`;
   }
   $('cells').innerHTML = h;
   $('cells').querySelectorAll('input').forEach(i => i.oninput = () => { st.cells[i.dataset.k] = i.value; draw(); });

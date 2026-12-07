@@ -64,14 +64,14 @@
 <body>
 <div id="app">
   <div class="bar">
-    <button id="btnSide" title="Contents, bookmarks, search">☰</button>
-    <button id="btnHome" title="Library">⌂</button>
+    <button id="btnSide" title="Contents, bookmarks, search" aria-label="Contents, bookmarks, search">☰</button>
+    <button id="btnHome" title="Library" aria-label="Library">⌂</button>
     <div class="title" id="title">PDF reader</div>
     <span class="pg" id="pg"></span>
-    <button id="btnZoomOut" title="Zoom out">−</button>
-    <button id="btnZoomIn" title="Zoom in">+</button>
-    <button id="btnBookmark" title="Bookmark this page">☆</button>
-    <button id="btnMore" title="More">⋯</button>
+    <button id="btnZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+    <button id="btnZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+    <button id="btnBookmark" title="Bookmark this page" aria-label="Bookmark this page">☆</button>
+    <button id="btnMore" title="More" aria-label="More">⋯</button>
   </div>
   <div id="main">
     <div id="side">
@@ -154,7 +154,7 @@ async function showHome() {
     ${files.map((f) => `<div class="file"><button class="open" data-name="${esc(f.name)}">${esc(f.name)}
         <small>${f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB'}${docs[f.name] ? ` · page ${docs[f.name].page || 1}` +
         ((docs[f.name].bookmarks || []).length ? ` · ${docs[f.name].bookmarks.length} bookmark(s)` : '') : ''}</small></button>
-        <button class="del" data-name="${esc(f.name)}" title="Remove">✕</button></div>`).join('')}</div>`;
+        <button class="del" data-name="${esc(f.name)}" title="Remove" aria-label="Remove">✕</button></div>`).join('')}</div>`;
   $('btnOpen').onclick = pick;
   $('home').querySelectorAll('button.open').forEach((b) => b.onclick = () => openFile(files.find((f) => f.name === b.dataset.name)));
   $('home').querySelectorAll('button.del').forEach((b) => b.onclick = async () => {
@@ -285,7 +285,7 @@ async function setZoom(z) {
 
 // ---------------------------------------------------------------- side panel: contents / bookmarks / search
 function renderSide() {
-  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === state.tab));
+  document.querySelectorAll('.tabs button').forEach((b) => { const on = b.dataset.tab === state.tab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $('searchBox').classList.toggle('hidden', state.tab !== 'search');
   const list = $('sideList');
   if (!state.doc) { list.innerHTML = '<div class="empty">Open a PDF first.</div>'; return; }
@@ -298,7 +298,7 @@ function renderSide() {
     const bms = store.doc(state.file.name).bookmarks.sort((a, b) => a.page - b.page);
     list.innerHTML = bms.length
       ? bms.map((b, i) => `<div class="file"><button class="open item" data-p="${b.page}"><span class="p">p. ${b.page}</span>${esc(b.label)}</button>
-          <button data-i="${i}" class="rename" title="Rename">✎</button><button data-i="${i}" class="del" title="Delete">✕</button></div>`).join('')
+          <button data-i="${i}" class="rename" title="Rename" aria-label="Rename">✎</button><button data-i="${i}" class="del" title="Delete" aria-label="Delete">✕</button></div>`).join('')
       : '<div class="empty">No bookmarks yet. Tap ☆ in the top bar to bookmark the page you are reading.</div>';
     list.querySelectorAll('.open').forEach((b) => b.onclick = () => goTo(+b.dataset.p));
     list.querySelectorAll('.rename').forEach((b) => b.onclick = () => {
@@ -358,7 +358,7 @@ document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
 function updateBookmarkBtn() {
   if (!state.doc) return;
   const has = store.doc(state.file.name).bookmarks.some((b) => b.page === state.current);
-  $('btnBookmark').textContent = has ? '★' : '☆';
+  $('btnBookmark').textContent = has ? '★' : '☆'; $('btnBookmark').setAttribute('aria-pressed', has);
 }
 function refreshBookmarkMarks() {
   const set = new Set(store.doc(state.file.name).bookmarks.map((b) => b.page));

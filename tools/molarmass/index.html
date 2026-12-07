@@ -63,10 +63,10 @@
   <div class="card"><div class="muted" id="fname"></div><div style="font-size:24px;margin:4px 0" id="mm"></div>
     <table class="t" id="parts"></table></div>
   <div class="card"><div class="muted">Convert — type in any box</div>
-    <div class="row"><label class="fit lab">Mass (g)</label><input id="g" inputmode="decimal"></div>
-    <div class="row"><label class="fit lab">Amount (mol)</label><input id="n" inputmode="decimal"></div>
-    <div class="row"><label class="fit lab">Particles</label><input id="N" inputmode="decimal"></div>
-    <div class="row"><label class="fit lab">Gas at STP (L)</label><input id="V" inputmode="decimal"></div>
+    <div class="row"><label class="fit lab" for="g">Mass (g)</label><input id="g" inputmode="decimal"></div>
+    <div class="row"><label class="fit lab" for="n">Amount (mol)</label><input id="n" inputmode="decimal"></div>
+    <div class="row"><label class="fit lab" for="N">Particles</label><input id="N" inputmode="decimal"></div>
+    <div class="row"><label class="fit lab" for="V">Gas at STP (L)</label><input id="V" inputmode="decimal"></div>
     <div class="muted">Particles use Nₐ = 6.022×10²³; gas volume uses 22.414 L/mol (0 °C, 1 atm).</div>
   </div>
   <div class="row"><button id="w">Write on page</button></div>
@@ -120,7 +120,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });

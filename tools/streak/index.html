@@ -62,7 +62,7 @@
 </div>
 <div class="row"><input id="min" type="number" min="0" placeholder="Minutes (optional)" class="fit" style="width:140px"><button id="check">I studied today</button></div>
 <div class="muted" id="msg" style="text-align:center"></div>
-<div class="row" style="margin-top:14px"><button class="ghost fit" id="prev">‹</button><div id="monthName" style="text-align:center"></div><button class="ghost fit" id="next">›</button></div>
+<div class="row" style="margin-top:14px"><button class="ghost fit" id="prev" aria-label="Previous month">‹</button><div id="monthName" style="text-align:center"></div><button class="ghost fit" id="next" aria-label="Next month">›</button></div>
 <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
 <div class="row"><button class="ghost" id="ins">Write streak on page</button></div>
 
@@ -113,7 +113,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });
@@ -149,7 +149,7 @@ function render() {
   for (let d = 1; d <= n; d++) {
     const k = key(new Date(view.getFullYear(), view.getMonth(), d)), has = k in log;
     const a = has ? 0.35 + 0.65 * Math.min(1, (log[k] || 30) / max) : 0;
-    h += `<div data-k="${k}" style="aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:${has ? `color-mix(in srgb, var(--good) ${Math.round(a * 100)}%, var(--field))` : 'var(--field)'};${k === today() ? 'outline:2px solid var(--accent);' : ''}${has ? 'color:#fff;' : 'color:var(--muted);'}">${d}</div>`;
+    h += `<div data-k="${k}" role="button" aria-pressed="${has}" aria-label="${esc(new Date(view.getFullYear(), view.getMonth(), d).toLocaleDateString((window.AdvNotes && window.AdvNotes.lang) || undefined, { day: 'numeric', month: 'long' }))}" style="aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:${has ? `color-mix(in srgb, var(--good) ${Math.round(a * 100)}%, var(--field))` : 'var(--field)'};${k === today() ? 'outline:2px solid var(--accent);' : ''}${has ? 'color:#fff;' : 'color:var(--muted);'}">${d}</div>`;
   }
   $('cal').innerHTML = h;
   // tap any past/present day to toggle it (e.g. to fix a forgotten check-in)

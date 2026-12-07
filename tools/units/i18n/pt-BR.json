@@ -24,5 +24,9 @@
   "Concentration": "Concentração",
   "Time": "Tempo",
   "Speed": "Velocidade",
-  "Area": "Área"
+  "Area": "Área",
+  "From value": "Valor de origem",
+  "From unit": "Unidade de origem",
+  "To value": "Valor de destino",
+  "To unit": "Unidade de destino"
 }
