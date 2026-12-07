@@ -128,5 +128,10 @@
   "substitution": "substituição",
   "cancelled": "cancelada",
   "instead of {0}": "no lugar de {0}",
-  "Only on {0}": "Só em {0}"
+  "Only on {0}": "Só em {0}",
+  "Date": "Data",
+  "Lesson": "Aula",
+  "empty": "vazia",
+  "Lesson {0} start": "Início da aula {0}",
+  "Lesson {0} end": "Fim da aula {0}"
 }

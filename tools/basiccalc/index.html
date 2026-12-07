@@ -71,7 +71,7 @@
 
 <div class="screen">
   <div id="expr" class="expr" translate="no"></div>
-  <div id="disp" class="disp" translate="no">0</div>
+  <div id="disp" class="disp" translate="no" aria-live="polite">0</div>
   <div id="mem" class="mem" translate="no"></div>
 </div>
 <div class="keys">
@@ -80,19 +80,19 @@
   <button class="k fn" data-k="m-" title="Memory minus">M−</button>
   <button class="k fn" data-k="m+" title="Memory plus">M+</button>
   <button class="k fn" id="clr" data-k="c" title="Clear">AC</button>
-  <button class="k fn" data-k="neg" title="Change sign">±</button>
-  <button class="k fn" data-k="%" title="Percent">%</button>
-  <button class="k op" data-k="/" title="Divide">÷</button>
+  <button class="k fn" data-k="neg" title="Change sign" aria-label="Change sign">±</button>
+  <button class="k fn" data-k="%" title="Percent" aria-label="Percent">%</button>
+  <button class="k op" data-k="/" title="Divide" aria-label="Divide">÷</button>
   <button class="k" data-k="7">7</button><button class="k" data-k="8">8</button><button class="k" data-k="9">9</button>
-  <button class="k op" data-k="*" title="Multiply">×</button>
+  <button class="k op" data-k="*" title="Multiply" aria-label="Multiply">×</button>
   <button class="k" data-k="4">4</button><button class="k" data-k="5">5</button><button class="k" data-k="6">6</button>
-  <button class="k op" data-k="-" title="Subtract">−</button>
+  <button class="k op" data-k="-" title="Subtract" aria-label="Subtract">−</button>
   <button class="k" data-k="1">1</button><button class="k" data-k="2">2</button><button class="k" data-k="3">3</button>
-  <button class="k op" data-k="+" title="Add">+</button>
-  <button class="k fn" data-k="back" title="Backspace">⌫</button>
+  <button class="k op" data-k="+" title="Add" aria-label="Add">+</button>
+  <button class="k fn" data-k="back" title="Backspace" aria-label="Backspace">⌫</button>
   <button class="k" data-k="0">0</button>
-  <button class="k" data-k="." id="dot" title="Decimal point">.</button>
-  <button class="k eq" data-k="=" title="Equals">=</button>
+  <button class="k" data-k="." id="dot" title="Decimal point" aria-label="Decimal point">.</button>
+  <button class="k eq" data-k="=" title="Equals" aria-label="Equals">=</button>
 </div>
 <div class="row"><button id="write">Write on page</button><button class="ghost fit" id="clearTape">Clear tape</button></div>
 <div id="tape" class="tape"></div>
@@ -145,7 +145,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });
@@ -171,7 +171,7 @@ function render() {
   $('expr').textContent = line;
   $('mem').textContent = mem ? 'M = ' + show(mem) : '';
   $('clr').textContent = fresh && cur === '0' ? 'AC' : 'C';
-  document.querySelectorAll('.op').forEach(b => b.classList.toggle('on', fresh && b.dataset.k === op));
+  document.querySelectorAll('.op').forEach(b => { const on = fresh && b.dataset.k === op; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $('tape').innerHTML = tape.slice().reverse().map((t, i) => `<div data-i="${tape.length - 1 - i}"><span>${esc(t.e)}</span><b>${esc(t.r)}</b></div>`).join('');
   $('tape').querySelectorAll('div').forEach(d => d.onclick = () => { const t = tape[+d.dataset.i]; cur = String(t.v); fresh = true; render(); });
 }

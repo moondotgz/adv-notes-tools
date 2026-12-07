@@ -59,10 +59,10 @@
   <h2>Quiz me</h2>
   <input id="topic" placeholder="Topic (e.g. photosynthesis) — or leave empty to use your page">
   <div class="row">
-    <select id="src"><option value="">Topic only</option><option value="selection">Lasso selection</option><option value="page">Visible page</option></select>
-    <input id="n" type="number" min="3" max="15" value="5" class="fit" style="width:80px">
+    <select id="src" aria-label="Source"><option value="">Topic only</option><option value="selection">Lasso selection</option><option value="page">Visible page</option></select>
+    <input id="n" aria-label="Number of questions" type="number" min="3" max="15" value="5" class="fit" style="width:80px">
   </div>
-  <select id="level"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+  <select id="level" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
   <div class="row"><button id="start">Start quiz</button></div>
   <div class="row"><button class="ghost" id="drill">Drill weak topics</button></div>
   <div id="weak" class="muted"></div>
@@ -131,7 +131,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });

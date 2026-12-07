@@ -61,7 +61,7 @@
 <div id="add">
   <div class="muted">Circle the wrong working with the lasso, then capture it.</div>
   <div class="row"><button id="cap">Capture lasso selection</button></div>
-  <img id="prev" class="shot hide">
+  <img id="prev" class="shot hide" aria-label="Captured selection">
   <div class="row"><input id="topic" placeholder="Topic (e.g. Electron configuration)" list="topics"></div>
   <datalist id="topics"></datalist>
   <div class="row"><textarea id="wrong" placeholder="What went wrong?"></textarea></div>
@@ -73,7 +73,7 @@
   <div id="rv"></div>
 </div>
 <div id="list">
-  <select id="ftopic"></select>
+  <select id="ftopic" aria-label="Filter by topic"></select>
   <div id="items"></div>
 </div>
 
@@ -125,7 +125,7 @@ const dayNum = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
 function tabs(ids, onchange) {
   const bs = [...document.querySelectorAll('.tabs button')];
   bs.forEach(b => b.onclick = () => {
-    bs.forEach(x => x.classList.toggle('on', x === b));
+    bs.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     ids.forEach(i => $(i).classList.toggle('hide', i !== b.dataset.t));
     onchange && onchange(b.dataset.t);
   });
@@ -170,7 +170,7 @@ function renderReview() {
   if (!d.length) { $('rv').innerHTML = `<p class="muted">${tr('Nothing due.')} ${items.length ? tr('Next one is due {0}.', items.map(x => x.due).sort()[0]) : tr('Add a mistake first.')}</p>`; return; }
   cur = d[0];
   $('rv').innerHTML = `<div class="card"><span class="pill">${esc(cur.topic)}</span> <span class="muted">${tr('{0} due', d.length)}</span>
-    ${cur.img ? `<img class="shot" src="${cur.img}">` : ''}
+    ${cur.img ? `<img class="shot" src="${cur.img}" aria-label="${esc(tr('Captured selection'))}">` : ''}
     ${cur.wrong ? `<div class="pre">${esc(cur.wrong)}</div>` : ''}
     <p class="muted">What's wrong and what is right? Think, then reveal.</p>
     <div id="ans" class="${revealed ? '' : 'hide'}"><div class="pre" style="font-size:17px">${esc(cur.right || tr('(no answer saved)'))}</div></div>
@@ -189,7 +189,7 @@ function renderList() {
   $('topics').innerHTML = topics.map(t => `<option value="${esc(t)}">`).join('');
   const shown = items.filter(x => !f || x.topic === f).slice().reverse();
   $('items').innerHTML = shown.map(x => `<div class="card"><span class="pill">${esc(x.topic)}</span> <span class="muted">${tr('due {0}', x.due)}</span>
-    ${x.img ? `<img class="shot" src="${x.img}">` : ''}${x.wrong ? `<div class="pre muted">${esc(x.wrong)}</div>` : ''}
+    ${x.img ? `<img class="shot" src="${x.img}" aria-label="${esc(tr('Captured selection'))}">` : ''}${x.wrong ? `<div class="pre muted">${esc(x.wrong)}</div>` : ''}
     <div class="pre" style="margin-top:4px">✔ ${esc(x.right || '—')}</div>
     <div class="row"><button class="ghost" data-w="${x.id}">Write answer on page</button><button class="ghost fit" data-d="${x.id}">Delete</button></div></div>`).join('') || '<p class="muted">' + tr('No mistakes saved yet.') + '</p>';
   $('items').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const x = items.find(i => i.id === b.dataset.w); insert(`${x.topic}: ${x.right || x.wrong}`); });

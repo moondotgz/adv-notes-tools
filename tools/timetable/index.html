@@ -153,9 +153,9 @@
   <div class="card">
     <h2 id="evTitle">Add an exam or homework</h2>
     <div class="chips" id="eType"></div>
-    <div class="row"><input id="eDate" type="date"></div>
+    <div class="row"><input id="eDate" type="date" aria-label="Date"></div>
     <div class="chips sugg" id="eSugg"></div>
-    <div class="row"><input id="eSub" placeholder="Subject" autocomplete="off"><select id="eLesson"></select></div>
+    <div class="row"><input id="eSub" placeholder="Subject" autocomplete="off"><select id="eLesson" aria-label="Lesson"></select></div>
     <input id="eTitle" placeholder="Topic (e.g. Chapter 4: quadratic equations)">
     <textarea id="eNotes" placeholder="Notes (optional)" style="min-height:60px;margin-top:8px"></textarea>
     <div class="row"><button id="eSave">Add</button><button class="ghost hide" id="eCancel">Cancel</button></div>
@@ -380,7 +380,7 @@ function renderNow() {
     const st = x.l.off ? ' off' : t >= x.e ? ' past' : (t >= x.s ? ' cur' : '');
     const tag = x.l.off ? `<span class="tag off">${esc(tr('cancelled'))}</span>` : substTag(x.l);
     const was = x.l.subst && x.l.orig && !same(x.l.orig.sub, x.l.sub) ? tr('instead of {0}', x.l.orig.sub) : '';
-    html += `<div class="lesson${st}" style="--c:${col(x.l.sub)}" data-i="${x.i}"><div class="n">${lessonNo(x.i)}</div>
+    html += `<div class="lesson${st}" role="button" style="--c:${col(x.l.sub)}" data-i="${x.i}"><div class="n">${lessonNo(x.i)}</div>
       <div class="main"><b>${esc(x.l.sub)}${tag}</b><small>${[x.l.room && roomTxt(x.l.room), x.l.teacher, was, x.l.note].filter(Boolean).map(esc).join(' · ')}</small><div>${x.l.off ? '' : badges(x)}</div></div>
       <div class="t">${tt.bells[x.i].s}<br>${tt.bells[x.i].e}</div></div>`;
     if (!x.l.off) prev = x;
@@ -411,7 +411,7 @@ function renderWeek() {
       const mk = l ? eventsOn(ds, i, l.sub).map(ev => typeOf(ev.type)[2]).join('') : events.filter(ev => ev.date === ds && !ev.done && ev.p == i).map(ev => typeOf(ev.type)[2]).join('');
       const isSel = sel && sel.dow === d && sel.i === i;
       const flag = l && l.off ? '✕' : l && l.subst ? '↺' : '';
-      h += `<td class="c${today ? ' todaycol' : ''}${cur ? ' cur' : ''}${isSel ? ' sel' : ''}${l && (l.subst || l.off) ? ' subst' : ''}${l && l.off ? ' off' : ''}" data-d="${d}" data-i="${i}" style="--c:${l ? col(l.sub) : 'transparent'}">`
+      h += `<td class="c${today ? ' todaycol' : ''}${cur ? ' cur' : ''}${isSel ? ' sel' : ''}${l && (l.subst || l.off) ? ' subst' : ''}${l && l.off ? ' off' : ''}" data-d="${d}" data-i="${i}" role="button" aria-label="${esc([dayName(d), tr('Lesson {0}', lessonNo(i)), l ? l.sub : tr('empty'), l && l.off ? tr('cancelled') : l && l.subst ? tr('substitution') : '', l && !l.off ? l.room : ''].filter(Boolean).join(', '))}" style="--c:${l ? col(l.sub) : 'transparent'}">`
         + (mk || flag ? `<span class="mk">${flag}${mk}</span>` : '') + (l ? `<b>${esc(l.sub)}</b><small>${esc(l.off ? tr('cancelled') : l.room || '')}</small><small>${esc(l.off ? '' : l.note || l.teacher || '')}</small>` : '') + '</td>';
     }
     h += '</tr>';
@@ -428,9 +428,9 @@ function fillCell() {
   const l = o && !o.off ? o : reg;
   $('cSub').value = l.sub || ''; $('cRoom').value = l.room || ''; $('cTeacher').value = l.teacher || '';
   $('cNote').value = (o && o.note) || '';
-  $('cMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === sel.mode));
+  $('cMode').querySelectorAll('button').forEach(b => { const on = b.dataset.m === sel.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   ['cNote', 'cDayBtns', 'cSubstHint'].forEach(id => $(id).classList.toggle('hide', !day));
-  $('cOff').classList.toggle('on', !!(o && o.off));
+  $('cOff').classList.toggle('on', !!(o && o.off)); $('cOff').setAttribute('aria-pressed', !!(o && o.off));
   $('cNormal').disabled = !o;
   $('cExam').classList.toggle('hide', day);
   suggest('cSub', 'cSugg');
@@ -521,7 +521,7 @@ function textTimetable() {
 let editing = null;
 let eType = 'exam';
 $('eType').innerHTML = TYPES.map(([k, n, i]) => `<button type="button" data-type="${k}">${i} ${esc(tr(n))}</button>`).join('');
-function setType(k) { eType = k; $('eType').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.type === k)); }
+function setType(k) { eType = k; $('eType').querySelectorAll('button').forEach(b => { const on = b.dataset.type === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
 $('eType').onclick = e => { const b = e.target.closest('[data-type]'); if (b) setType(b.dataset.type); };
 function lessonOptions(selected) {
   $('eLesson').innerHTML = `<option value="">${esc(tr('Lesson: automatic'))}</option>` + tt.bells.map((b, i) => `<option value="${i}">${esc(tr('Lesson {0}', lessonNo(i)))} · ${b.s}</option>`).join('');
@@ -579,7 +579,7 @@ $('evPage').onclick = () => {
 // ---------- Setup ----------
 function renderSetup() {
   $('days').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => `<label><input type="checkbox" data-day="${d}" ${tt.days.includes(d) ? 'checked' : ''}>${esc(dayName(d))}</label>`).join('');
-  $('bells').innerHTML = tt.bells.map((b, i) => `<div class="row"><span>${esc(tr('Lesson {0}', lessonNo(i)))}</span><input type="time" data-b="${i}" data-k="s" value="${b.s}"><input type="time" data-b="${i}" data-k="e" value="${b.e}"><button class="x" data-rm="${i}" aria-label="${esc(tr('Remove'))}">✕</button></div>`).join('')
+  $('bells').innerHTML = tt.bells.map((b, i) => `<div class="row"><span>${esc(tr('Lesson {0}', lessonNo(i)))}</span><input type="time" data-b="${i}" data-k="s" value="${b.s}" aria-label="${esc(tr('Lesson {0} start', lessonNo(i)))}"><input type="time" data-b="${i}" data-k="e" value="${b.e}" aria-label="${esc(tr('Lesson {0} end', lessonNo(i)))}"><button class="x" data-rm="${i}" aria-label="${esc(tr('Remove'))}">✕</button></div>`).join('')
     || `<div class="empty">${esc(tr('No lessons yet.'))}</div>`;
   $('first').value = String(tt.first || 0);
 }
@@ -683,7 +683,7 @@ let tab = 'now';
 const R = { now: renderNow, week: renderWeek, events: renderEvents, setup: renderSetup };
 function showTab(id) {
   tab = id;
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  document.querySelectorAll('.tabs button').forEach(b => { const on = b.dataset.t === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   Object.keys(R).forEach(k => $(k).classList.toggle('hide', k !== id));
   R[id]();
   try { localStorage.setItem('tt-tab', id); } catch {}

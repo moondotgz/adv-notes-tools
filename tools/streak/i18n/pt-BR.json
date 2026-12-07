@@ -19,5 +19,7 @@
   "Today is logged. Nice work!": "Hoje está registrado. Bom trabalho!",
   "Keep your {0}-day streak alive!": "Mantenha sua sequência de {0} dias!",
   "Start a streak today.": "Comece uma sequência hoje.",
-  "Study streak: {0} days 🔥 (best {1}, {2} days total)": "Sequência de estudos: {0} dias 🔥 (melhor {1}, {2} dias no total)"
+  "Study streak: {0} days 🔥 (best {1}, {2} days total)": "Sequência de estudos: {0} dias 🔥 (melhor {1}, {2} dias no total)",
+  "Previous month": "Mês anterior",
+  "Next month": "Próximo mês"
 }

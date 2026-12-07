@@ -34,5 +34,8 @@
   "Answer: {0}": "Resposta: {0}",
   "Perfect score! 🎉": "Nota máxima! 🎉",
   "Quiz on {0}: {1}/{2}": "Quiz sobre {0}: {1}/{2}",
-  "Review:": "Revisar:"
+  "Review:": "Revisar:",
+  "Source": "Fonte",
+  "Number of questions": "Número de perguntas",
+  "Difficulty": "Dificuldade"
 }
