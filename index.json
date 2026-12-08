@@ -6,7 +6,7 @@
       "name": "Basic calculator",
       "description": "A plain four-function desk calculator with big keys, percent, memory and a paper tape. No scientific clutter.",
       "icon": "calculate",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/basiccalc",
@@ -19,7 +19,7 @@
         {
           "path": "manifest.json",
           "size": 302,
-          "sha256": "d6c27bc2271857216de8c174d163082fcf16ca3b9eb3d84e9f93466182b044d4"
+          "sha256": "31f8c96c9320bcce7c0f8e4ccdc0a2890f9c4035559bb6b379b1642c6b0775bb"
         },
         {
           "path": "i18n/en.json",
@@ -44,7 +44,7 @@
       "name": "Constants",
       "description": "Physical, chemical, maths and astronomy constants with units. Search, copy, add your own and write any of them onto the page.",
       "icon": "science",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/constants",
@@ -57,7 +57,7 @@
         {
           "path": "manifest.json",
           "size": 309,
-          "sha256": "56b00803915a6d5907809becbdedf57b5eeebc66d13770aa67eff82c126fa4ab"
+          "sha256": "e00a59fe4cef5d6df57f19225e8bf6e6d2bdf5f3453c874eb65d8843f1dd52b2"
         },
         {
           "path": "i18n/en.json",
@@ -82,7 +82,7 @@
       "name": "EPUB reader",
       "description": "Read EPUB books next to your notes: contents, bookmarks, search, text size and themes, quote a passage, ask AI about a section",
       "icon": "book",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/epubreader",
@@ -95,7 +95,7 @@
         {
           "path": "manifest.json",
           "size": 310,
-          "sha256": "07fa68fbb8b81e0742f8d983e4749d03e9a8e5bb81f58d26df8422ea56c5b148"
+          "sha256": "f356b8d3e6d76401a587d1d1b2413043c9ad3d32964409c63d6dfd681790304e"
         },
         {
           "path": "i18n/en.json",
@@ -130,7 +130,7 @@
       "name": "Equation balancer",
       "description": "Balances chemical equations exactly (ions too), reads one from your lasso, and finds the limiting reagent and product masses.",
       "icon": "science",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/balancer",
@@ -143,7 +143,7 @@
         {
           "path": "manifest.json",
           "size": 316,
-          "sha256": "ff7dc896a38e77eb4d0b8fa75f122986cb52d2e9d41bd28bee24e1b09a0faa7c"
+          "sha256": "2b594b9816d060c8bb72c50f7662a9ca95b98d6bb58f0b27452d694a3d8b8d95"
         },
         {
           "path": "i18n/en.json",
@@ -168,7 +168,7 @@
       "name": "Feynman explainer",
       "description": "Explain a concept in your own words and the AI points out gaps, errors and jargon, then asks a deeper question.",
       "icon": "chat",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "Adv Notes",
       "category": "Study",
       "requiresAi": true,
@@ -182,7 +182,7 @@
         {
           "path": "manifest.json",
           "size": 320,
-          "sha256": "953da306b530af6858db94a372550d37ddd9bee2c6c39f144343f3b411102344"
+          "sha256": "47e40e3270b8663fe3c9f23a1c83eb6ea537054603e655a32f8a02d442957b8a"
         },
         {
           "path": "i18n/en.json",
@@ -207,7 +207,7 @@
       "name": "Flashcards",
       "description": "Spaced-repetition flashcards. Add cards by hand or let the AI write them from your page, then review what's due.",
       "icon": "book",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/flashcards",
@@ -220,7 +220,7 @@
         {
           "path": "manifest.json",
           "size": 295,
-          "sha256": "a7af37441407f46f3805d1ad7ed536b77d86f8eb6cc70c53244a3c32bbf132b0"
+          "sha256": "1a5ab4bbc1f51aa5d83b77ec0b9afe88c7b6d30752fa68b3687fa454fadb6b6f"
         },
         {
           "path": "i18n/en.json",
@@ -245,7 +245,7 @@
       "name": "Focus timer",
       "description": "Pomodoro timer with focus and break cycles, a daily study total and a weekly chart. Write your study time onto the page.",
       "icon": "timer",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/pomodoro",
@@ -258,7 +258,7 @@
         {
           "path": "manifest.json",
           "size": 303,
-          "sha256": "9045b801eecfda48f7ae9b40eb3fd7112f1493740101b7f5910c12ffc1bb2f0a"
+          "sha256": "e9c191af6618c388f3dee29bf4a01fca2060f1898edf280f1c2937ceb15630c8"
         },
         {
           "path": "i18n/en.json",
@@ -283,7 +283,7 @@
       "name": "Formula sheet",
       "description": "Searchable formulas for maths, stats, physics, chemistry and finance. Add your own and write any of them onto the page.",
       "icon": "functions",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/formulas",
@@ -296,7 +296,7 @@
         {
           "path": "manifest.json",
           "size": 308,
-          "sha256": "4e038230d78f6ab86414095d5643873ff024a7dde6f05a8c2a9b44177d57d447"
+          "sha256": "1ee7261c95e9c0097cc4f5fb772fd0592424db1b2af4aeadc9c6e80a98c65eb5"
         },
         {
           "path": "i18n/en.json",
@@ -321,7 +321,7 @@
       "name": "Glossary builder",
       "description": "Collect terms as you study, let the AI define them or find them on your page, then write the glossary onto the page.",
       "icon": "translate",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/glossary",
@@ -334,7 +334,7 @@
         {
           "path": "manifest.json",
           "size": 308,
-          "sha256": "ee213eca5aca2fa9c425dad0613abef45cdd6ad1b03ce7a9d65f4589a2c2cf45"
+          "sha256": "f5ebf0eb67b6bc2d9b99c3c2d65e80b7590efd9f96dad5ecb8403096453e80a5"
         },
         {
           "path": "i18n/en.json",
@@ -359,7 +359,7 @@
       "name": "Graph plotter",
       "description": "Plot functions or data points (with a best-fit line) and place the graph on your page.",
       "icon": "graph",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/graph",
@@ -372,7 +372,7 @@
         {
           "path": "manifest.json",
           "size": 268,
-          "sha256": "bfa765504ebe510a54441eab0feff002fb9e160b5586318d41db2b3adbe7f91e"
+          "sha256": "47a93bbf473f7507e066c9ba1ca42dd2c05518d8723649a26537138ec5f3cd23"
         },
         {
           "path": "i18n/en.json",
@@ -397,7 +397,7 @@
       "name": "Mistake log",
       "description": "Capture mistakes with the lasso, note the right answer, and review them on a spaced schedule until they stick.",
       "icon": "book",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/mistakes",
@@ -410,7 +410,7 @@
         {
           "path": "manifest.json",
           "size": 292,
-          "sha256": "4891507301592dcfbe70a68e4d7210b9944153732d2595ade2f30b440a423bc0"
+          "sha256": "cfa6abdc1e1de36abc96146a2d15697e389534233b5dd96298554af96bd05aa6"
         },
         {
           "path": "i18n/en.json",
@@ -435,7 +435,7 @@
       "name": "Molar mass",
       "description": "Molar mass and composition of any formula, with gram / mole / particle / gas-volume conversions.",
       "icon": "calculate",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/molarmass",
@@ -448,7 +448,7 @@
         {
           "path": "manifest.json",
           "size": 283,
-          "sha256": "b042545b9b256dcfe95325d650cdb69382ab5b05f880ddc73fb503dceaeee81b"
+          "sha256": "f71ff6babb01a766311abd18431a0628aa374ff68f64e92004095b3704caf47f"
         },
         {
           "path": "i18n/en.json",
@@ -473,7 +473,7 @@
       "name": "PDF reader",
       "description": "Read PDFs next to your notes: table of contents, bookmarks, search, cite a page, ask AI about a page",
       "icon": "book",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/pdfreader",
@@ -486,7 +486,7 @@
         {
           "path": "manifest.json",
           "size": 282,
-          "sha256": "8c387acc472eae5532ec467b9a1292dffeb0544fa7f9fada853cba07185d5d2c"
+          "sha256": "442de23af451c10152339d070bab5356fc0e677ba2d5508b1ab834f3d98378a5"
         },
         {
           "path": "i18n/en.json",
@@ -531,7 +531,7 @@
       "name": "Periodic table",
       "description": "Tap an element for its mass, electron configuration, valence and oxidation states, orbital boxes and quantum numbers; write it or place an orbital diagram on the page.",
       "icon": "science",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/periodic",
@@ -544,7 +544,7 @@
         {
           "path": "manifest.json",
           "size": 355,
-          "sha256": "a603601cbe451ebfc77a3d2b386ca47e088cfdb2b094f70b0b427d9bd305415f"
+          "sha256": "65f23367f34b40868f57b35238ac23ac4bbe026204c9e1782a4a170f211e3364"
         },
         {
           "path": "i18n/en.json",
@@ -569,7 +569,7 @@
       "name": "Quiz me",
       "description": "The AI writes a multiple-choice quiz from a topic or your page, marks your answers and remembers your weak topics so you can drill them.",
       "icon": "science",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "Adv Notes",
       "category": "Study",
       "requiresAi": true,
@@ -583,7 +583,7 @@
         {
           "path": "manifest.json",
           "size": 335,
-          "sha256": "7f4e9a702f4388d62f5ec94ee239b67a4ec97717f366776cbac1b01a9e96ae62"
+          "sha256": "74f70b8781a02d4462e72d9a203ddb83d8ac281e0cfb4df15f519eee0ba6a935"
         },
         {
           "path": "i18n/en.json",
@@ -608,7 +608,7 @@
       "name": "Study streak",
       "description": "Check in each day you study and watch your streak and a calendar heatmap grow.",
       "icon": "map",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/streak",
@@ -621,7 +621,7 @@
         {
           "path": "manifest.json",
           "size": 258,
-          "sha256": "563047d7b7343da7f0a96e33d01f17c9f93caf7fcbd1ef2222212d40edb0c6ba"
+          "sha256": "a24a30e3bf66a1235e64ff70148fe186bc214d287d93f59e9570611309bdb091"
         },
         {
           "path": "i18n/en.json",
@@ -646,7 +646,7 @@
       "name": "Table builder",
       "description": "Build a neat table grid, optionally with typed headers, and place it on your page to fill in.",
       "icon": "table",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/table",
@@ -659,7 +659,7 @@
         {
           "path": "manifest.json",
           "size": 275,
-          "sha256": "ac09a398f85d4623d259e20a3bb5634e888d9b4f25b251c2c4fb9a4937599baa"
+          "sha256": "7a484ca62c63188f3844773f68e3b36f86a8fa8b5624f1d80668140efd33afec"
         },
         {
           "path": "i18n/en.json",
@@ -684,7 +684,7 @@
       "name": "Tamagotchi",
       "description": "A virtual pet that lives next to your notes: feed it, play, clean up and let it sleep. It keeps getting hungry while you're away.",
       "icon": "extension",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "author": "Adv Notes",
       "category": "Fun",
       "path": "tools/tamagotchi",
@@ -697,7 +697,7 @@
         {
           "path": "manifest.json",
           "size": 315,
-          "sha256": "14e59579a12b0e02f15e77a79b254d008ca4fa14036c21723721c466b0e1fd05"
+          "sha256": "9df11d9a7aeb12bca0fe30318929921ee978e1e22cf16dc49c9437f65e62d93d"
         },
         {
           "path": "i18n/en.json",
@@ -722,7 +722,7 @@
       "name": "Timetable",
       "description": "Your school week: lesson times, subjects, rooms and teachers. Highlights the class you're in right now, counts down to the break and to when you're free, and keeps exams and homework on the right lesson.",
       "icon": "calendar",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/timetable",
@@ -735,7 +735,7 @@
         {
           "path": "manifest.json",
           "size": 388,
-          "sha256": "1a52115edca446c0c38aceac7a1338f3543d44f349ec63be0d0edd99090f9f3c"
+          "sha256": "2e73970d0c52d92060379f8ebbb000403dbbd03cd10fc5e62b409ca75a0a45df"
         },
         {
           "path": "i18n/en.json",
@@ -760,7 +760,7 @@
       "name": "Unit converter",
       "description": "Converts length, mass, volume, pressure, energy, temperature, amount, concentration and more.",
       "icon": "calculate",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Adv Notes",
       "category": "Study",
       "path": "tools/units",
@@ -773,7 +773,7 @@
         {
           "path": "manifest.json",
           "size": 280,
-          "sha256": "e4e38b87be30a7688442458f65c339dea2f2155e822a5b9ebbfad3b86f5b41c6"
+          "sha256": "71f3000ac7f62b2baf140a3c6772a76649066829f2dc78788f738ffee3c3c882"
         },
         {
           "path": "i18n/en.json",
